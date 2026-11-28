@@ -83,6 +83,7 @@ h1 small{display:block;font-size:.3em;font-weight:600;letter-spacing:.14em;line-
 #looks canvas{position:static;inset:auto;width:54px;height:112px;display:block;touch-action:auto}
 @media (max-width:700px),(max-height:760px){#looks canvas{width:36px;height:75px}#looks button{padding:3px 5px 1px}}
 #keyhint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:4px 12px 5px;font-size:20px;white-space:nowrap;pointer-events:none}
+#keyhint.top{bottom:auto;top:64px;z-index:60}
 #keyhint b{font-family:var(--display);font-weight:600;font-size:14px;background:var(--ink);color:var(--paper);padding:1px 6px 2px;margin:0 2px}
 input{font-family:var(--body);font-size:26px;text-align:center;width:220px;padding:4px 8px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);-webkit-user-select:text;user-select:text}
 .hint{font-size:19px;color:#b9c7bd}
@@ -2053,9 +2054,12 @@ addEventListener("pointerdown", () => { if (S) auInit(); });
 $("dialog").addEventListener("click", advanceDlg);
 addEventListener("pointerdown", () => { P.kbd = 0; }, true);
 const DESKTOP = matchMedia("(hover:hover) and (pointer:fine)");
-function paintKeyHint() { /* desktop only: keep naming the keys until each has been used once */
-  const el = $("keyhint"), k = S.keys || {}, show = DESKTOP.matches && S.started && !S.done && !(k.arrows && k.space) && !dlg && !B && !RV && !ENC && $("exchange").hidden && $("end").hidden && $("book").hidden;
-  const want = !show ? "" : (k.arrows ? "" : "<b>Arrow keys</b> walk") + (k.arrows || k.space ? "" : " &nbsp;\u00B7&nbsp; ") + (k.space ? "" : "<b>Space</b> talks to or uses what you're facing");
+let KEYNAG = 0; // until when to show the reminder after a key the game doesn't use
+function paintKeyHint() { /* desktop only: keep naming the keys until each has been used once, and again for a few seconds whenever some other key is pressed */
+  const el = $("keyhint"), k = S.keys || {}, nag = performance.now() < KEYNAG, open = S.started && !B && !ENC && $("exchange").hidden && $("end").hidden && $("book").hidden;
+  const show = open && !nag && DESKTOP.matches && !S.done && !(k.arrows && k.space) && !dlg && !RV, walk = "<b>Arrow keys</b> walk", use = "<b>Space</b> talks to or uses what you're facing", dot = " &nbsp;\u00B7&nbsp; ";
+  const want = open && nag ? (dlg ? "<b>Space</b> continues" : walk + dot + use) : !show ? "" : (k.arrows ? "" : walk) + (k.arrows || k.space ? "" : dot) + (k.space ? "" : use);
+  el.classList.toggle("top", !!(open && nag && (dlg || RV)));
   if (el._h !== want) { el._h = want; el.innerHTML = want; el.hidden = !want; }
 }
 addEventListener("keydown", e => { if (/^Arrow|^[wasd ]$/i.test(e.key)) P.kbd = 1;
@@ -2064,6 +2068,7 @@ addEventListener("keydown", e => { if (/^Arrow|^[wasd ]$/i.test(e.key)) P.kbd = 
   const k = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right" }[e.key];
   if (k) { e.preventDefault(); if (!dlg) { keys.add(k); P.path = []; P.pending = null; if (!RV) S.keys.arrows = 1; } }
   else if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (e.repeat) return; if (e.key === " " && !RV && (dlg || spaceTarget())) S.keys.space = 1; if (RV && RV.def.laptop) { const m = RV.m; if (m) { m.bump = ""; lapUse(m, m.x + m.dx, m.y + m.dy); } return; } if (RV) { if (RV.py < CAVE.top + 14 && CAVE.fires.some(fx => Math.abs(RV.px - fx) < 34)) caveAnger(RV); return; } if (dlg) advanceDlg(); else interactFacing(); }
+  else if (!e.ctrlKey && !e.metaKey && !e.altKey && !/^(Shift|Control|Alt|Meta|CapsLock|Tab|Escape|F\d+|OS|ContextMenu|NumLock|ScrollLock|Dead|Process|Unidentified|Audio.*|Media.*|Brightness.*|Launch.*)$/.test(e.key)) KEYNAG = performance.now() + 4500; /* some other key: say which keys do something */
 });
 addEventListener("keyup", e => { const k = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right" }[e.key]; if (k) keys.delete(k); });
 addEventListener("blur", () => keys.clear());
