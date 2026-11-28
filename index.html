@@ -608,7 +608,7 @@ const CONFIG = {
   text: {
     hostNotYet: ["Not yet, {player}. You still have {need} to collect.", "Next: {next}."],
     hostExtras: ["A few things around the house still have a \"!\" over them, {player}.", "Feel free to wander around and check them out."], // said after the last FAQ only if any "!" is left
-    hostComeBack: ["Come back and talk to me when you're ready to start the white elephant."], // always said after the last FAQ; the offer to start comes the next time you talk to the host
+    hostComeBack: ["Come back and talk to me when you're ready to start the white elephant."], // said after hostExtras; the offer to start then comes the next time you talk to the host. With no "!" left, the host offers right away instead.
     hostReady: ["Everyone's here and nobody has left with the good snacks. Ready to do this?"],
     hostAfter: ["Same time next year. Bring something worse."],
     // short lines from around the house
@@ -793,7 +793,8 @@ function showFaq(id) { /* the card for a stop just collected; the last one hands
   say(fill(CONFIG.text.faqCard, { n, total }), [].concat(f.text), { card: f.title, then: () => {
     S.seen[id] = 1; paintHud();
     if (!last || S.fq.length || S.done) return; const all = [fill(CONFIG.text.faqAll, { total })];
-    if (h && questFor("npc", h.id) === id) say(h.name, all.concat(extrasLeft().length ? CONFIG.text.hostExtras : [], CONFIG.text.hostComeBack)); else say("", all); /* no offer yet: that comes when you talk to the host again */
+    if (h && questFor("npc", h.id) === id) { if (extrasLeft().length) say(h.name, all.concat(CONFIG.text.hostExtras, CONFIG.text.hostComeBack)); /* something still has a "!": no offer yet, that comes when you talk to the host again */
+      else say(h.name, all.concat(CONFIG.text.hostReady), { choices: hostChoices() }); } else say("", all);
   } });
 }
 const hostChoices = () => [{ label: "Start the exchange", fn: startExchange }, { label: "Not yet", alt: true }];

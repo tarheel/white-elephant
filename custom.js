@@ -327,7 +327,8 @@ window.CUSTOM = {
       'One thing first, {player}: a few things around the house still have a "!" over them.',
       "Feel free to wander around and check them out before we start. I'll be right here.",
     ],
-    // always said after the last FAQ; the offer to start comes the next time you talk to him
+    // said right after hostExtras; the offer to start then comes the next time you talk to him.
+    // (With no "!" left, he skips both and offers right away.)
     hostComeBack: ["Come back and talk to me when you're ready to start the white elephant."],
     hostReady: ["Everyone's here and the crowd is getting restless. Ready to do this?"],
     hostAfter: ["Same time next year. Bring something worse."],
