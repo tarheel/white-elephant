@@ -463,19 +463,19 @@ const CONFIG = {
      EVERYTHING HERE IS PLACEHOLDER TEXT: [TBD] marks the facts to fill in. */
   marks: ["cave", "fridge", "piano", "tv", "laptop"], // views that get a "!" over them until the guest has opened them once (they are not quest stops)
   faqs: {
-    sign:      { goal: "Read the sign by the front steps", title: "When and where is it?", text: "When: {when}\nWhere: {where}\n[TBD: parking, and which door.]" },
-    bell:      { goal: "Ring the doorbell, beside the front door", title: "How do I get in?", text: "Ring the bell. Knocking loses to the music every time.\n[TBD: what time to show up, and how late is too late.]" },
-    coats:     { goal: "Find the coat closet, off the entry", title: "Where do coats and shoes go?", text: "Coats: the closet off the entry, next to the bathroom.\nShoes: [TBD: on or off].\nGifts: under the tree, down in the family room." },
-    bath:      { goal: "Find the bathroom, next to the coat closet", title: "Where's the bathroom?", text: "Off the entry, first door past the stairs.\n[TBD: anything else guests should know. The lock, for instance.]" },
-    coraline:  { goal: "Meet Coraline, on the stairs", title: "Are there pets?", text: "Four cats: Coraline, Hobbes, Pompom and Top Hat. They will investigate your coat and your gift.\nUpstairs and the garage are closed.\n[TBD: allergy note.]" },
-    rules:     { goal: "Ask the Rules Lawyer how this works", title: "How does the exchange work?", text: ["Everyone draws a number. On your turn you open a wrapped gift or steal an opened one. If yours is stolen, you go again right away.", "A gift can be stolen {maxSteals} times, then it's locked. You can't steal back what was just taken from you.\n[TBD: house rules.]"],
+    sign:      { goal: "Read the sign by the front steps.", title: "When and where is it?", text: "When: {when}\nWhere: {where}\n[TBD: parking, and which door.]" },
+    bell:      { goal: "Ring the doorbell, beside the front door.", title: "How do I get in?", text: "Ring the bell. Knocking loses to the music every time.\n[TBD: what time to show up, and how late is too late.]" },
+    coats:     { goal: "Find the coat closet, off the entry.", title: "Where do coats and shoes go?", text: "Coats: the closet off the entry, next to the bathroom.\nShoes: [TBD: on or off].\nGifts: under the tree, down in the family room." },
+    bath:      { goal: "Find the bathroom, next to the coat closet.", title: "Where's the bathroom?", text: "Off the entry, first door past the stairs.\n[TBD: anything else guests should know. The lock, for instance.]" },
+    coraline:  { goal: "Meet Coraline, on the stairs.", title: "Are there pets?", text: "Four cats: Coraline, Hobbes, Pompom and Top Hat. They will investigate your coat and your gift.\nUpstairs and the garage are closed.\n[TBD: allergy note.]" },
+    rules:     { goal: "Ask the Rules Lawyer how this works.", title: "How does the exchange work?", text: ["Everyone draws a number. On your turn you open a wrapped gift or steal an opened one. If yours is stolen, you go again right away.", "A gift can be stolen {maxSteals} times, then it's locked. You can't steal back what was just taken from you.\n[TBD: house rules.]"],
                  says: ["On your turn you either open a wrapped gift or steal an opened one.", "If yours gets stolen, you go again right away. Open or steal.", "A gift can be stolen {maxSteals} times. After that it's locked and its owner is safe."] },
-    charlotte: { goal: "Find Charlotte in the kitchen", title: "What should I bring?", text: "{bring}\n[TBD: price range, how weird is too weird, and whether regifting counts.]",
+    charlotte: { goal: "Find Charlotte in the kitchen.", title: "What should I bring?", text: "{bring}\n[TBD: price range, how weird is too weird, and whether regifting counts.]",
                  says: ["Hi {player}! You made it past the yeti.", "What to bring? {bring}"] },
-    moldover:  { goal: "Say hi to Moldover, in the kitchen", title: "Who's invited?", text: "Adults only this year. No kids.\n[TBD: plus-ones, and what the party is and isn't friendly to.]" },
-    food:      { goal: "Check out the food, on the kitchen island", title: "Will there be food?", text: "[TBD: dinner or snacks, and what to eat beforehand.]\n[TBD: where to send dietary restrictions.]" },
-    bar:       { goal: "Visit the bar, on the kitchen counter", title: "What about drinks?", text: "[TBD: what we're providing, and whether to bring your own.]\nThere will be things without alcohol in them too." },
-    louis:     { goal: "Find Louis by the tree, down in the family room", title: "Anything else?", text: "[TBD: RSVP by when, and to whom.]\n[TBD: who to text if you get lost on the front steps.]",
+    moldover:  { goal: "Say hi to Moldover, in the kitchen.", title: "Who's invited?", text: "Adults only this year. No kids.\n[TBD: plus-ones, and what the party is and isn't friendly to.]" },
+    food:      { goal: "Check out the food, on the kitchen island.", title: "Will there be food?", text: "[TBD: dinner or snacks, and what to eat beforehand.]\n[TBD: where to send dietary restrictions.]" },
+    bar:       { goal: "Visit the bar, on the kitchen counter.", title: "What about drinks?", text: "[TBD: what we're providing, and whether to bring your own.]\nThere will be things without alcohol in them too." },
+    louis:     { goal: "Find Louis by the tree, down in the family room.", title: "Anything else?", text: "[TBD: RSVP by when, and to whom.]\n[TBD: who to text if you get lost on the front steps.]",
                  says: ["You found everything. Most people never make it past the yeti.", "One last thing before we play."] }
   },
 
@@ -561,9 +561,8 @@ const CONFIG = {
       { item: "water", kind: "bottle", x: 96, y: 230, color: "#9fd3e6", label: "#ffffff" }, { item: "water", kind: "bottle", x: 140, y: 230, color: "#9fd3e6", label: "#ffffff" }, { item: "water", kind: "bottle", x: 262, y: 336, color: "#9fd3e6", label: "#ffffff" },
       { item: "catfood", kind: "catcan", x: 116, y: 444, color: "#2a9d8f" } ] },
     food: { title: "The food, on the island. Tap something to take it.", items: [
-      { item: "platter", kind: "plate", x: 104, y: 250, tag: "FOR THE PARTY" }, { item: "platter", kind: "plate", x: 256, y: 250 },
-      { item: "pizza", kind: "slice", x: 62, y: 352 }, { item: "pizza", kind: "slice", x: 121, y: 352 }, { item: "pizza", kind: "slice", x: 180, y: 352 }, { item: "pizza", kind: "slice", x: 239, y: 352 }, { item: "pizza", kind: "slice", x: 298, y: 352 },
-      { item: "soylent", kind: "bottle", x: 100, y: 458, color: "#5f9e3f", label: "#f3e6c8", squat: true, text: "SOYLENT" }, { item: "soylent", kind: "bottle", x: 180, y: 458, color: "#5f9e3f", label: "#f3e6c8", squat: true, text: "SOYLENT" }, { item: "soylent", kind: "bottle", x: 260, y: 458, color: "#5f9e3f", label: "#f3e6c8", squat: true, text: "SOYLENT" } ] },
+      { item: "platter", kind: "plate", x: 104, y: 294, tag: "FOR THE PARTY" }, { item: "platter", kind: "plate", x: 256, y: 294 },
+      { item: "pizza", kind: "slice", x: 62, y: 396 }, { item: "pizza", kind: "slice", x: 121, y: 396 }, { item: "pizza", kind: "slice", x: 180, y: 396 }, { item: "pizza", kind: "slice", x: 239, y: 396 }, { item: "pizza", kind: "slice", x: 298, y: 396 } ] },
     bar: { title: "The bar. Tap a drink to take it.", items: [
       { item: "red", kind: "bottle", x: 52, y: 330, color: "#3a1420", label: "#b3273a" }, { item: "white", kind: "bottle", x: 96, y: 330, color: "#b9c98a", label: "#f3e6c8" }, { item: "bubbly", kind: "bottle", x: 140, y: 330, color: "#1f4a3a", label: "#e2a93b", foil: true },
       { item: "whiskey", kind: "bottle", x: 192, y: 330, color: "#a8622e", label: "#17140f", squat: true }, { item: "cider", kind: "bottle", x: 244, y: 330, color: "#d9a441", label: "#3f9a66" }, { item: "beer", kind: "can", x: 286, y: 330, color: "#e2a93b" }, { item: "beer", kind: "can", x: 316, y: 330, color: "#e2a93b" },
@@ -589,6 +588,7 @@ const CONFIG = {
      kitchen, hall (Silent Night, music box). Battles have their own. The joint slows down and lowers whatever is playing. */
   music: { "Sidewalk": "hall", "Front steps": "hall", "Porch": "hall", "Entry": "hall", "Stairs": "hall", "Hall": "hall", "Coat closet": "hall", "Office": "hall",
            "Bathroom": "muzak", "Living room": "sax", "Family room": "jazz", "Dining room": "dinner", "Kitchen": "kitchen" },
+  highMusic: 1.5, // how much louder the music gets while you're high (1 = no change)
   muffled: ["Porch", "Front steps", "Sidewalk"], // rooms where the music sounds like it is coming through a door
   monsters: [ // solid until defeated. atk = damage per hit (plus or minus 1)
     { id: "bunny", name: "Dust Bunny", kind: "monster", x: 37, y: 41, hp: 6, atk: 1, xp: 3, drop: "lint",
@@ -607,7 +607,8 @@ const CONFIG = {
 
   text: {
     hostNotYet: ["Not yet, {player}. You still have {need} to collect.", "Next: {next}."],
-    hostExtras: ["One thing first, {player}: a few things around the house still have a \"!\" over them.", "Feel free to wander around and check them out before we start. I'll be right here."], // said after the last FAQ only if any "!" is left
+    hostExtras: ["A few things around the house still have a \"!\" over them, {player}.", "Feel free to wander around and check them out."], // said after the last FAQ only if any "!" is left
+    hostComeBack: ["Come back and talk to me when you're ready to start the white elephant."], // always said after the last FAQ; the offer to start comes the next time you talk to the host
     hostReady: ["Everyone's here and nobody has left with the good snacks. Ready to do this?"],
     hostAfter: ["Same time next year. Bring something worse."],
     // short lines from around the house
@@ -632,9 +633,9 @@ const CONFIG = {
     chugStart: "You take a knee. Tradition is tradition.",
     chugDone: "Pounded. +3 HP. Your dignity is somewhere back by the stairs.",
     doorGreet: ["HRRRAAAWWWRRGH!", "(It steps aside and waves you in. The party hat survived the doorframe. Barely.)"],
-    goalHost: "Tell Louis you're ready, by the tree in the family room",
-    goalWater: "Drink water from the fridge",
-    goalDone: "Exchange survived",
+    goalHost: "Tell Louis you're ready, by the tree in the family room.",
+    goalWater: "Drink water from the fridge.",
+    goalDone: "Exchange survived.",
     faqCard: "FAQ {n} of {total}",
     faqAll: "That's all {total}. You now know more about this party than the hosts do.",
     nextCard: "Next",
@@ -784,20 +785,22 @@ function questGo() { /* the goal button: walk to the next stop and use it */
 }
 function extrasLeft() { /* everything that still has a "!" over it: close-up views nobody has opened, and people and animals nobody has talked to */
   return (CONFIG.marks || []).filter(v => !S.viewed[v] && questSpots({ view: v })[0]).concat(live.filter(n => n.def.kind !== "monster" && !n.def.host && !S.talked[n.def.id]).map(n => n.def.id)); }
+const goalTxt = s => { s = fill(s).trim(); return /[.!?\u2026]$/.test(s) ? s : s + "."; }; // a goal as shown: always a full sentence
+const goalBare = s => fill(s).trim().replace(/\.+$/, ""); // the same goal for use in the middle of a sentence
 function showFaq(id) { /* the card for a stop just collected; the last one hands over to the host */
   const f = FAQS[id], n = faqCount(), total = QUEST.length, h = hostDef(), last = !questNext();
   sfx("level");
   say(fill(CONFIG.text.faqCard, { n, total }), [].concat(f.text), { card: f.title, then: () => {
     S.seen[id] = 1; paintHud();
     if (!last || S.fq.length || S.done) return; const all = [fill(CONFIG.text.faqAll, { total })];
-    if (h && questFor("npc", h.id) === id) say(h.name, all.concat(extrasLeft().length ? CONFIG.text.hostExtras : [], CONFIG.text.hostReady), { choices: hostChoices() }); else say("", all);
+    if (h && questFor("npc", h.id) === id) say(h.name, all.concat(extrasLeft().length ? CONFIG.text.hostExtras : [], CONFIG.text.hostComeBack)); else say("", all); /* no offer yet: that comes when you talk to the host again */
   } });
 }
 const hostChoices = () => [{ label: "Start the exchange", fn: startExchange }, { label: "Not yet", alt: true }];
 function openBook() { /* every FAQ so far, to read again */
   const box = $("booklist"); box.textContent = ""; $("bookttl").textContent = CONFIG.text.bookTitle; $("bookn").textContent = faqCount() + "/" + QUEST.length;
   QUEST.forEach((q, i) => { const f = FAQS[q.id], got = !!S.faq[q.id], d = document.createElement("div"), b = document.createElement("b"), t = document.createElement("p");
-    d.className = "panel faqitem" + (got ? "" : " locked"); b.textContent = (i + 1) + ". " + (got ? f.title : "? ? ?"); t.textContent = got ? fill([].concat(f.text).join("\n")) : CONFIG.text.bookLocked + " " + f.goal + "."; d.append(b, t); box.appendChild(d); });
+    d.className = "panel faqitem" + (got ? "" : " locked"); b.textContent = (i + 1) + ". " + (got ? f.title : "? ? ?"); t.textContent = got ? fill([].concat(f.text).join("\n")) : CONFIG.text.bookLocked + " " + goalTxt(f.goal); d.append(b, t); box.appendChild(d); });
   $("book").hidden = false; $("book").scrollTop = 0;
 }
 
@@ -921,7 +924,7 @@ function talk(def) {
     const left = QUEST.filter(q => !S.faq[q.id] && q.npc !== def.id).length, nx = QUEST.find(q => !S.faq[q.id] && q.npc !== def.id);
     const intro = S.talked[def.id] ? [] : def.lines[0];
     S.talked[def.id] = 1;
-    if (left > 0) return say(def.name, intro.concat(CONFIG.text.hostNotYet), { vars: { need: left === 1 ? "one more FAQ" : left + " more FAQs", next: FAQS[nx.id].goal } });
+    if (left > 0) return say(def.name, intro.concat(CONFIG.text.hostNotYet), { vars: { need: left === 1 ? "one more FAQ" : left + " more FAQs", next: goalBare(FAQS[nx.id].goal) } });
     if (qid && !S.faq[qid]) { questMark(qid); return say(def.name, intro.concat(FAQS[qid].says || [])); } /* his own FAQ comes last; its card leads into the offer */
     return say(def.name, intro.concat(CONFIG.text.hostReady), { choices: hostChoices() });
   }
@@ -935,7 +938,7 @@ function paintHud() {
   $("stats").textContent = "HP " + S.hp + "/" + S.maxHp + (NARROW.matches ? "" : " \u00B7 LV " + S.lvl) + " \u00B7 Bag " + S.items.length; /* narrow screens: the level is in the bag */
   $("faqn").textContent = done + "/" + total; $("faqfill").style.width = (total ? done / total * 100 : 0) + "%"; $("faqs").hidden = !total;
   $("goal").hidden = !!(dlg && dlg.next); /* a new goal is announced on its own card first, then lives here */
-  $("goaltxt").textContent = S.high > 0 ? t.goalWater : S.done ? t.goalDone : q ? FAQS[q.id].goal : t.goalHost; $("goalgo").hidden = !questAim();
+  $("goaltxt").textContent = goalTxt(S.high > 0 ? t.goalWater : S.done ? t.goalDone : q ? FAQS[q.id].goal : t.goalHost); $("goalgo").hidden = !questAim();
 }
 
 /* ------------------------------------------------------ fights and the bag */
@@ -1289,7 +1292,7 @@ function auInit() {
   const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
   const c = AU.ctx = new C(); AU.master = c.createGain(); AU.master.gain.value = AU.on ? .6 : 0; AU.master.connect(c.destination);
   AU.filter = c.createBiquadFilter(); AU.filter.type = "lowpass"; AU.filter.frequency.value = 18000; AU.filter.connect(AU.master);
-  AU.mix = c.createGain(); AU.mix.connect(AU.filter); AU.music = c.createGain(); AU.music.gain.value = 0; AU.music.connect(AU.mix);
+  AU.mix = c.createGain(); AU.mix.connect(AU.filter); AU.mbus = c.createGain(); AU.mbus.connect(AU.mix); /* the music's own volume knob: turned up while you're high */ AU.music = c.createGain(); AU.music.gain.value = 0; AU.music.connect(AU.mbus);
   AU.delay = c.createDelay(1); AU.delay.delayTime.value = .41; AU.fb = c.createGain(); AU.fb.gain.value = .55; AU.send = c.createGain(); AU.send.gain.value = 0;
   AU.mix.connect(AU.send); AU.send.connect(AU.delay); AU.delay.connect(AU.fb); AU.fb.connect(AU.delay); AU.delay.connect(AU.filter);
   AU.lbus = c.createGain(); AU.lbus.gain.value = .8; AU.lbus.connect(AU.mix); AU.lbus.connect(AU.delay);
@@ -1349,7 +1352,7 @@ function auSong(name) { // crossfade: the old tune fades under the new one
   if (AU.name === name) return; const c = AU.ctx; if (c && AU.name && AU.name !== "battle") (AU.pos = AU.pos || {})[AU.name] = AU.step; AU.name = name; if (!c) return;
   const n = c.currentTime, old = AU.music, quick = name === "battle", out = quick ? .3 : 1.1, inn = quick ? .25 : 1.4;
   old.gain.cancelScheduledValues(n); old.gain.setValueAtTime(old.gain.value, n); old.gain.linearRampToValueAtTime(0, n + out); setTimeout(() => { try { old.disconnect(); } catch (e) {} }, 3000);
-  const sg = AU.cur = SONGS[name] || null; AU.music = c.createGain(); AU.music.gain.setValueAtTime(0, n); AU.music.gain.linearRampToValueAtTime(sg ? sg.vol : 0, n + inn); AU.music.connect(AU.mix); AU.step = name !== "battle" && AU.pos && AU.pos[name] || 0; AU.next = 0;
+  const sg = AU.cur = SONGS[name] || null; AU.music = c.createGain(); AU.music.gain.setValueAtTime(0, n); AU.music.gain.linearRampToValueAtTime(sg ? sg.vol : 0, n + inn); AU.music.connect(AU.mbus); AU.step = name !== "battle" && AU.pos && AU.pos[name] || 0; AU.next = 0;
   AU.gen = null; auGen();
 }
 function auGen() { /* everything the tune plays goes through one bus, so a change of arrangement (the laptop's builds) can cut the old one off instead of letting its notes ring over the new one */
@@ -1362,7 +1365,7 @@ function auWant() {
   const hi = S.started && S.high > 0, muf = S.started && !fight && CONFIG.muffled.includes(room);
   auSong(name); const c = AU.ctx; if (!c) return; const key = hi + "|" + muf + "|" + name; if (key === AU.key) return; AU.key = key;
   const n = c.currentTime, sg = SONGS[name];
-  AU.filter.frequency.setTargetAtTime(muf ? 420 : hi ? 1500 : (sg && sg.lp) || 18000, n, .3); AU.wob.gain.setTargetAtTime(hi ? 30 : 0, n, .4); AU.send.gain.setTargetAtTime(hi ? .5 : 0, n, .3);
+  AU.filter.frequency.setTargetAtTime(muf ? 420 : hi ? 1500 : (sg && sg.lp) || 18000, n, .3); AU.wob.gain.setTargetAtTime(hi ? 30 : 0, n, .4); AU.send.gain.setTargetAtTime(hi ? .5 : 0, n, .3); AU.mbus.gain.setTargetAtTime(hi ? CONFIG.highMusic : 1, n, .4);
   if (hi && !AU.hi) AU.nextLaugh = n + 9; AU.hi = hi;
 }
 function sfx(n) {
@@ -1833,8 +1836,8 @@ function drawReach(t) {
     for (const lx of [60, 180, 300]) { bx("#17140f", lx - .8, -300, 1.6, 356); g.fillStyle = rad(lx, 96, 120, [[0, "rgba(255,226,160,.42)"], [1, "rgba(255,226,160,0)"]]); g.fillRect(lx - 120, -24, 240, 240); poly("#c9a04a", [[lx - 8, 56], [lx + 8, 56], [lx + 24, 86], [lx - 24, 86]]); poly("#e6c46a", [[lx - 8, 56], [lx, 56], [lx - 8, 86], [lx - 24, 86]]); ell("#fff3c9", lx, 87, 15, 5); }
     g.fillStyle = "#d6d2ca"; g.fillRect(-400, 150, 1160, 8); g.fillStyle = lin(0, 158, 0, 540, [[0, "#ece9e2"], [.1, "#fbfaf7"], [1, "#f1eee8"]]); g.fillRect(-400, 158, 1160, 400);
     for (let i = 0; i < 90; i++) ell("rgba(120,116,108," + (.1 + hash(i, 9) * .12) + ")", -30 + hash(i, 2) * 420, 166 + hash(i, 5) * 366, .9 + hash(i, 7) * .9, .7 + hash(i, 3) * .6);
-    rr("rgba(0,0,0,.14)", 18, 188, 328, 286, 8); rr("#b3273a", 14, 182, 332, 286, 6); rr("#c5384a", 22, 190, 316, 270, 4); for (let i = 0; i < 9; i++) { poly("#e2a93b", [[40 + i * 35, 196], [46 + i * 35, 202], [40 + i * 35, 208], [34 + i * 35, 202]]); poly("#e2a93b", [[40 + i * 35, 442], [46 + i * 35, 448], [40 + i * 35, 454], [34 + i * 35, 448]]); }
-    rr("rgba(0,0,0,.2)", 30, 300, 304, 70, 10); rr("#8a5a34", 28, 294, 304, 70, 10); rr("#a8743f", 28, 294, 304, 62, 10); for (let i = 0; i < 5; i++) bx("rgba(70,40,20,.18)", 40, 304 + i * 11, 280, 1.2); ell("#6b4426", 318, 328, 5, 5);
+    rr("rgba(0,0,0,.14)", 18, 218, 328, 232, 8); rr("#b3273a", 14, 212, 332, 232, 6); rr("#c5384a", 22, 220, 316, 216, 4); for (let i = 0; i < 9; i++) { poly("#e2a93b", [[40 + i * 35, 226], [46 + i * 35, 232], [40 + i * 35, 238], [34 + i * 35, 232]]); poly("#e2a93b", [[40 + i * 35, 418], [46 + i * 35, 424], [40 + i * 35, 430], [34 + i * 35, 424]]); }
+    rr("rgba(0,0,0,.2)", 30, 344, 304, 70, 10); rr("#8a5a34", 28, 338, 304, 70, 10); rr("#a8743f", 28, 338, 304, 62, 10); for (let i = 0; i < 5; i++) bx("rgba(70,40,20,.18)", 40, 348 + i * 11, 280, 1.2); ell("#6b4426", 318, 372, 5, 5);
     g.fillStyle = "#d6d2ca"; g.fillRect(-400, 540, 1160, 8); g.fillStyle = "#4a3424"; g.fillRect(-400, 548, 1160, 400);
   } else if (r.id === "bar") {
     g.fillStyle = "#f6f3ec"; g.fillRect(-400, -300, 1160, 372); for (let i = 0; i < 9; i++) { g.fillStyle = "#dcd6ca"; g.fillRect(-40 + i * 56, -300, 2, 372); } g.fillStyle = "#fff3c9"; g.fillRect(-400, 72, 1160, 4);
@@ -2089,7 +2092,7 @@ function update(dt) {
   const busy = !S.started || dlg || B || ENC || RV || !$("exchange").hidden || !$("end").hidden || !$("book").hidden;
   if (!busy && S.fq.length) { showFaq(S.fq.shift()); return; }
   if (!busy && !S.done && !S.high) { const q = guideNext(), id = q ? q.id : hostDef() ? "host" : ""; /* a new goal gets a card of its own first; after that it lives in the corner */
-    if (id && id !== S.goalShown) { S.goalShown = id; keys.clear(); P.path = []; P.pending = null; sfx("ok"); say(CONFIG.text.nextCard, [""], { card: q ? fill(FAQS[q.id].goal) : fill(CONFIG.text.goalHost), next: true, then: paintHud }); paintHud(); return; } }
+    if (id && id !== S.goalShown) { S.goalShown = id; keys.clear(); P.path = []; P.pending = null; sfx("ok"); say(CONFIG.text.nextCard, [""], { card: goalTxt(q ? FAQS[q.id].goal : CONFIG.text.goalHost), next: true, then: paintHud }); paintHud(); return; } }
   // player
   const arrived = approach(P, S.x, S.y, dt * CONFIG.player.speed * (P.run <= 1 ? .45 : P.run === 2 ? .7 : 1)); /* the first square from a standstill is slow, so a quick tap of a key moves exactly one square */
   if (!arrived) P.step += dt * 9;
@@ -2424,16 +2427,15 @@ const F = {
     for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) { const bxx = cx - 6 + c * 12, by = 7.6 + r * 9.4; ell("#0d0d0f", bxx, by, 4.2, 4.2); g.strokeStyle = "#55595c"; g.lineWidth = .6; g.beginPath(); g.ellipse(bxx, by, 3.2, 3.2, 0, 0, 6.2832); g.stroke(); seg("#55595c", .6, bxx - 4, by, bxx + 4, by); seg("#55595c", .6, bxx, by - 4, bxx, by + 4); ell("#17140f", bxx, by, 1.2, 1.2); }
     for (let c = 0; c < 6; c++) ell("#8e9698", cx - 8.4 + c * 3.4, 31.2, .7, .7);
     ell("#8f1d14", cx + 6.4, 8, 4.4, 4.4); ell("#c8321e", cx + 6, 7.6, 4, 4); ell("#e04a30", cx + 5.4, 7, 2.6, 2.6); ell("#17140f", cx + 6, 7.6, .7, .7); ell("#2a2420", cx - 6, 26.6, 3.4, 3.4); ell("#4a3526", cx - 6, 26.4, 2.6, 2.6); seg("#2a2420", 1.2, cx - 3, 28.4, cx + .4, 30.4);
-    /* the spread, top to bottom: party platter, pizza, another platter; a board of slices and plates to the left; Soylent, chips and cups to the right */
+    /* the spread, top to bottom: party platter, pizza, another platter; a board of slices and plates to the left; chips and cups to the right */
     ell("rgba(0,0,0,.2)", cx + .4, 44.6, 7.4, 4.4); ell("#d9dee0", cx, 44.2, 7.4, 4.4); ell("#fdfbf6", cx, 43.8, 7, 4); for (let i = 0; i < 7; i++) rr(["#f2c84a", "#fff3c9", "#c8321e", "#8aa56f"][i % 4], cx - 5.4 + i * 1.6, 42.6 + (i % 2) * 1.5, 1.5, 1.5, .4);
     ell("rgba(0,0,0,.2)", cx + .4, 57, 6, 6); ell("#c9924a", cx, 56.4, 6, 6); ell("#f2c84a", cx, 56.4, 5, 5); for (const [ox, oy] of [[-2, -2], [2.2, -1], [-.6, 1.8], [2.4, 2.4], [-2.8, 1], [.4, -3]]) ell("#c8321e", cx + ox, 56.4 + oy, .9, .9); for (let i = 0; i < 4; i++) seg("rgba(140,80,30,.5)", .4, cx - Math.cos(i * .785) * 5, 56.4 - Math.sin(i * .785) * 5, cx + Math.cos(i * .785) * 5, 56.4 + Math.sin(i * .785) * 5);
     ell("#8a6038", cx + .4, 69.6, 5, 5); ell("#fdfbf6", cx, 69, 4.6, 4.6); for (let i = 0; i < 9; i++) rr(["#f2c84a", "#fff3c9", "#c8321e", "#8aa56f"][i % 4], cx - 2.9 + (i % 3) * 2, 66.2 + ((i / 3) | 0) * 2, 1.6, 1.6, .4);
     rr("#33424c", 3.4, 40, 3.4, 5.6, 1.2); for (let i = 0; i < 4; i++) { curve("#5d7a4a", .5, [5, 40.4, 4.4 + i * .6, 37, 3 + i * 1.2, 35, 2 + i * 1.6, 33 + (i % 2) * 1.6]); ell("#8aa56f", 2 + i * 1.6, 33 + (i % 2) * 1.6, 1, .5, i); }
     rr("rgba(0,0,0,.2)", 1.4, 52.6, 8.4, 6.4, 1); rr("#a8743f", 1, 52, 8.4, 6.4, 1); for (const [ax, ay, bx2, by, qx, qy] of [[1.8, 52.8, 5.2, 53.4, 2.6, 56.4], [5.8, 52.8, 8.8, 54, 6.2, 56.8], [3.6, 56.6, 6.6, 57.8, 3, 58]]) { poly("#c98a3a", [[ax, ay], [bx2, by], [qx, qy]]); poly("#f2c84a", [[ax + .4, ay + .5], [bx2 - .5, by + .3], [qx + .1, qy - .6]]); ell("#c8321e", (ax + bx2 + qx) / 3, (ay + by + qy) / 3, .5, .5); }
     for (let i = 0; i < 3; i++) { ell("#c9d0d1", 5.2, 67.6 - i * .7, 3.4, 3.4); ell("#fdfbf6", 5.2, 67.2 - i * .7, 3.2, 3.2); } rr("#b3273a", 1.6, 73, 5, 4, .6); rr("#c5384a", 2.2, 73.6, 5, 4, .6);
-    for (const [jx, jy] of [[w - 6.6, 41.6], [w - 3.2, 42.6], [w - 5.2, 45.4]]) { ell("rgba(0,0,0,.2)", jx + .3, jy + .5, 1.9, 1.9); ell("#3f7a2a", jx, jy, 1.9, 1.9); ell("#5f9e3f", jx, jy, 1.4, 1.4); ell("#f3e6c8", jx, jy, .7, .7); }
-    ell("rgba(0,0,0,.2)", w - 5.4, 57.4, 4.4, 4.4); ell("#3f6f9a", w - 5.8, 56.8, 4.4, 4.4); ell("#2c5578", w - 5.8, 56.8, 3.6, 3.6); for (const [ox, oy, a2] of [[-1.4, -1, .4], [1.2, -.4, 1.2], [0, 1.4, 2.2], [-1.6, 1, 3]]) { g.save(); g.translate(w - 5.8 + ox, 56.8 + oy); g.rotate(a2); poly("#f2c84a", [[-1.4, -.8], [1.4, 0], [-1, 1]]); g.restore(); }
-    for (let i = 0; i < 4; i++) { const ux = w - 7.6 + (i % 2) * 3.2, uy = 68 + (i >> 1) * 3.2; ell("#b3273a", ux, uy, 1.4, 1.4); ell("#fdfbf6", ux, uy, .9, .9); } },
+    ell("rgba(0,0,0,.2)", w - 5.4, 47.4, 4.4, 4.4); ell("#3f6f9a", w - 5.8, 46.8, 4.4, 4.4); ell("#2c5578", w - 5.8, 46.8, 3.6, 3.6); for (const [ox, oy, a2] of [[-1.4, -1, .4], [1.2, -.4, 1.2], [0, 1.4, 2.2], [-1.6, 1, 3]]) { g.save(); g.translate(w - 5.8 + ox, 46.8 + oy); g.rotate(a2); poly("#f2c84a", [[-1.4, -.8], [1.4, 0], [-1, 1]]); g.restore(); }
+    for (let i = 0; i < 4; i++) { const ux = w - 7.6 + (i % 2) * 3.2, uy = 60 + (i >> 1) * 3.2; ell("#b3273a", ux, uy, 1.4, 1.4); ell("#fdfbf6", ux, uy, .9, .9); } },
   counter(f, w, h) {
     if (w >= h) { rr(SHD, .4, 1.6, w, h, 1); rr("#9a7044", 0, 7, w, 9, .8); rr("#b88a58", 0, 7, w, 7.6, .8); for (let i = 0; i < w; i += 16) { bx("#8a6038", i, 7.4, .5, 8.2); rr("#17140f", i + 5.6, 10, 4.6, .9, .4); } rr("#d2cec6", -.4, -2, w + .8, 9.6, .8); rr(lin(0, -2, w, 6, [[0, "#ffffff"], [1, "#f1eee8"]]), -.4, -2, w + .8, 8.4, .8);
       const it = [[1.5, () => { for (const [bx2, c] of [[1.4, "#3a1420"], [4.4, "#1f4a3a"], [7.4, "#b9c98a"]]) { ell("rgba(0,0,0,.2)", bx2 + .3, 2.3, 1.5, 1.5); ell(shade(c, -.2), bx2, 2, 1.5, 1.5); ell(c, bx2, 2, 1.1, 1.1); ell("#e2a93b", bx2, 2, .45, .45); } }], [14, () => { rr("#e9e4da", 0, -.6, 7, 5.4, 1); rr("#c8321e", 1, .2, 5, 2.2, .5); }], [36, () => { ell("#b98554", 2.6, 2.2, 3, 2.2); ell("#e8892b", 2, 1.6, 1.3, 1.3); ell("#f2c84a", 3.4, 1.8, 1.2, 1.2); }], [56, () => { rr("#3a1420", 0, -1.4, 2.4, 6, .8); rr("#1f4a3a", 3.2, -.8, 2.4, 5.4, .8); rr("#d9a441", 6.4, -.2, 2.2, 4.8, .8); }], [76, () => { ell("#fdfbf6", 3, 2.2, 3.6, 2.2); ell("#b9783f", 2.2, 1.8, 1.2, .9); ell("#b9783f", 4, 2.2, 1.2, .9); }], [98, () => { rr("#8e9698", 0, -.4, 8, 5.2, 1); rr("#c9d0d1", .8, .2, 6.4, 1.6, .5); }]];

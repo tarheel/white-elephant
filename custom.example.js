@@ -83,32 +83,32 @@ window.CUSTOM = {
   // [TBD] marks placeholder facts to fill in.
   faqs: {
     "sign": {
-      "goal": "Read the sign by the front steps",
+      "goal": "Read the sign by the front steps.",
       "title": "When and where is it?",
       "text": "When: {when}\nWhere: {where}\n[TBD: parking, and which door.]"
     },
     "bell": {
-      "goal": "Ring the doorbell, beside the front door",
+      "goal": "Ring the doorbell, beside the front door.",
       "title": "How do I get in?",
       "text": "Ring the bell. Knocking loses to the music every time.\n[TBD: what time to show up, and how late is too late.]"
     },
     "coats": {
-      "goal": "Find the coat closet, off the entry",
+      "goal": "Find the coat closet, off the entry.",
       "title": "Where do coats and shoes go?",
       "text": "Coats: the closet off the entry, next to the bathroom.\nShoes: [TBD: on or off].\nGifts: under the tree, down in the family room."
     },
     "bath": {
-      "goal": "Find the bathroom, next to the coat closet",
+      "goal": "Find the bathroom, next to the coat closet.",
       "title": "Where's the bathroom?",
       "text": "Off the entry, first door past the stairs.\n[TBD: anything else guests should know. The lock, for instance.]"
     },
     "coraline": {
-      "goal": "Meet Coraline, on the stairs",
+      "goal": "Meet Coraline, on the stairs.",
       "title": "Are there pets?",
       "text": "Four cats: Coraline, Hobbes, Pompom and Top Hat. They will investigate your coat and your gift.\nUpstairs and the garage are closed.\n[TBD: allergy note.]"
     },
     "rules": {
-      "goal": "Ask the Rules Lawyer how this works",
+      "goal": "Ask the Rules Lawyer how this works.",
       "title": "How does the exchange work?",
       "text": [
         "Everyone draws a number. On your turn you open a wrapped gift or steal an opened one. If yours is stolen, you go again right away.",
@@ -121,7 +121,7 @@ window.CUSTOM = {
       ]
     },
     "charlotte": {
-      "goal": "Find Charlotte in the kitchen",
+      "goal": "Find Charlotte in the kitchen.",
       "title": "What should I bring?",
       "text": "{bring}\n[TBD: price range, how weird is too weird, and whether regifting counts.]",
       "says": [
@@ -130,22 +130,22 @@ window.CUSTOM = {
       ]
     },
     "moldover": {
-      "goal": "Say hi to Moldover, in the kitchen",
+      "goal": "Say hi to Moldover, in the kitchen.",
       "title": "Who's invited?",
       "text": "Adults only this year. No kids.\n[TBD: plus-ones, and what the party is and isn't friendly to.]"
     },
     "food": {
-      "goal": "Check out the food, on the kitchen island",
+      "goal": "Check out the food, on the kitchen island.",
       "title": "Will there be food?",
       "text": "[TBD: dinner or snacks, and what to eat beforehand.]\n[TBD: where to send dietary restrictions.]"
     },
     "bar": {
-      "goal": "Visit the bar, on the kitchen counter",
+      "goal": "Visit the bar, on the kitchen counter.",
       "title": "What about drinks?",
       "text": "[TBD: what we're providing, and whether to bring your own.]\nThere will be things without alcohol in them too."
     },
     "louis": {
-      "goal": "Find Louis by the tree, down in the family room",
+      "goal": "Find Louis by the tree, down in the family room.",
       "title": "Anything else?",
       "text": "[TBD: RSVP by when, and to whom.]\n[TBD: who to text if you get lost on the front steps.]",
       "says": [
@@ -362,8 +362,11 @@ window.CUSTOM = {
       "Next: {next}."
     ],
     "hostExtras": [
-      "One thing first, {player}: a few things around the house still have a \"!\" over them.",
-      "Feel free to wander around and check them out before we start. I'll be right here."
+      "A few things around the house still have a \"!\" over them, {player}.",
+      "Feel free to wander around and check them out."
+    ],
+    "hostComeBack": [
+      "Come back and talk to me when you're ready to start the white elephant."
     ],
     "hostReady": [
       "Everyone's here and nobody has left with the good snacks. Ready to do this?"
@@ -422,9 +425,9 @@ window.CUSTOM = {
       "HRRRAAAWWWRRGH!",
       "(It steps aside and waves you in. The party hat survived the doorframe. Barely.)"
     ],
-    "goalHost": "Tell Louis you're ready, by the tree in the family room",
-    "goalWater": "Drink water from the fridge",
-    "goalDone": "Exchange survived",
+    "goalHost": "Tell Louis you're ready, by the tree in the family room.",
+    "goalWater": "Drink water from the fridge.",
+    "goalDone": "Exchange survived.",
     "faqCard": "FAQ {n} of {total}",
     "faqAll": "That's all {total}. You now know more about this party than the hosts do.",
     "nextCard": "Next",

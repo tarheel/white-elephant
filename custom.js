@@ -85,27 +85,27 @@ window.CUSTOM = {
   // [TBD] marks placeholder facts to fill in.
   faqs: {
     sign: {
-      goal: "Read the sign by the front steps",
+      goal: "Read the sign by the front steps.",
       title: "When and where is this party?",
       text: "When: {when}\nWhere: {where}\nWhy: Each of us has to answer that question for ourselves.\nRSVP: If possible, we'd appreciate it so we can get a roughly accurate count.",
     },
     bell: {
-      goal: "Ring the doorbell next to the front door",
+      goal: "Ring the doorbell next to the front door.",
       title: "Is this party kid-friendly?",
       text: "Sorry, no kids. You didn't want to bring them anyway.",
     },
     coats: {
-      goal: "Find the coat closet just inside",
+      goal: "Find the coat closet just inside.",
       title: "Where do coats and shoes go?",
       text: "Coats: the closet off the entry, next to the bathroom.\nShoes: off, please. Even better, just show up barefoot.\nGifts: under the tree down in the family room.",
     },
     bath: {
-      goal: "Find the bathroom",
+      goal: "Find the bathroom.",
       title: "Where's the bathroom?",
       text: "Next to the coat closet. We promise it will have been cleaned since the last time our children used it.",
     },
     coraline: {
-      goal: "Meet Coraline on the stairs",
+      goal: "Meet Coraline on the stairs.",
       title: "What's the cat situation?",
       text: [
         "You'll be very impressed to hear that we have four cats: Coraline, Hobbes, and our two newest additions, Pompom and Top Hat.",
@@ -113,7 +113,7 @@ window.CUSTOM = {
       ],
     },
     rules: {
-      goal: "Ask the Rules Nerd how this works",
+      goal: "Ask the Rules Nerd how this works.",
       title: "How exactly does the white elephant gift exchange work?",
       text: [
         "To start, everyone draws a playing card to establish the order. On your turn, you either open a wrapped gift or steal an opened one. If yours is stolen, you go again right away.",
@@ -125,18 +125,18 @@ window.CUSTOM = {
       ],
     },
     charlotte: {
-      goal: "Find Charlotte in the kitchen",
+      goal: "Find Charlotte in the kitchen.",
       title: "What should I bring for the gift exchange?",
       text: "{bring}\nIt can be funny or weird, but make it something that someone (you, for example) would actually want.",
       says: ["Hi, {player}! You made it past the yeti.", "What to bring? {bring}"],
     },
     moldover: {
-      goal: "Say hi to Moldover in the kitchen",
+      goal: "Say hi to Moldover in the kitchen.",
       title: "Will there be drugs?",
       text: "Yes, but probably only legal ones.",
     },
     food: {
-      goal: "Check out the food on the kitchen island",
+      goal: "Check out the food on the kitchen island.",
       title: "Will there be food?",
       text: [
         "We'll have an array of snacks and appetizer-type things. We recommend eating dinner before coming, but there will be no snackcidents on our watch.",
@@ -144,7 +144,7 @@ window.CUSTOM = {
       ],
     },
     bar: {
-      goal: "Visit the bar on the kitchen counter",
+      goal: "Visit the bar on the kitchen counter.",
       title: "What about drinks?",
       text: [
         "There will be a solid assortment of beverages -- some festive and some a bit unsettling.",
@@ -152,7 +152,7 @@ window.CUSTOM = {
       ],
     },
     louis: {
-      goal: "Find Louis by the tree down in the family room",
+      goal: "Find Louis by the tree down in the family room.",
       title: "Uh, why did you make this whole stupid game?",
       text: '"What is the use of climbing Mount Everest? It is of no use. What we get from this adventure is just sheer joy. And joy is, after all, the end of life." - George Mallory',
       says: ["You found everything! Congratulations."],
@@ -322,11 +322,13 @@ window.CUSTOM = {
       "Not time for the white elephant yet, {player}. You still have {need} to collect.",
       "Next: {next}.",
     ],
-    // said after the last FAQ, just before the offer, only if anything still has a "!" over it
+    // said after the last FAQ, only if anything still has a "!" over it
     hostExtras: [
       'One thing first, {player}: a few things around the house still have a "!" over them.',
       "Feel free to wander around and check them out before we start. I'll be right here.",
     ],
+    // always said after the last FAQ; the offer to start comes the next time you talk to him
+    hostComeBack: ["Come back and talk to me when you're ready to start the white elephant."],
     hostReady: ["Everyone's here and the crowd is getting restless. Ready to do this?"],
     hostAfter: ["Same time next year. Bring something worse."],
     locked: ["Locked. The doorbell is on the wall to your right."],
@@ -355,9 +357,9 @@ window.CUSTOM = {
     chugStart: "You take a knee because you are a person of honor.",
     chugDone: "Pounded. +3 HP. Your dignity is somewhere back by the stairs.",
     doorGreet: ["HRRRAAAWWWRRGH!", "(The beast steps aside and waves you in.)"],
-    goalHost: "Go down to the family room and tell Louis you're ready",
-    goalWater: "Drink water from the fridge",
-    goalDone: "Exchange survived",
+    goalHost: "Go down to the family room and tell Louis you're ready.",
+    goalWater: "Drink water from the fridge.",
+    goalDone: "Exchange survived.",
     faqCard: "FAQ {n} of {total}",
     faqAll: "That's all {total} FAQs. You now know more about this party than the hosts do.",
     nextCard: "Next", // the header on the card that announces each new goal
