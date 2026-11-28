@@ -66,7 +66,7 @@ window.CUSTOM = {
     namePlaceholder: "Guest",
     pickLabel: "Choose your fighter",
     button: "Get started",
-    hint: "Follow the dotted trail or tap anywhere to walk. Tap a person, creature, or object to interact with it.",
+    hint: "Turn your sound on! Follow the dotted trail or tap anywhere to walk. Tap a person, creature, or object to interact with it.",
     hintKeys: "Keyboard: arrows and Space.", // shown only on computers
   },
 
