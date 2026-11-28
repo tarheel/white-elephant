@@ -544,13 +544,13 @@ const CONFIG = {
      kind: can | bottle | carton | jar | wedge | slice | plate.  item = key in `items` above. */
   /* (set these in custom.js) YOUR OWN SOUNDS: file names or addresses of sound files sitting next to this page (mp3 works everywhere).
      Leave a slot empty ("") to keep the built-in synthesized sound. A list plays one at random each time. */
-  soundVolume: { stairs: .25, ice: .7 }, /* how loud each of your sound files plays, by the same names as sounds: 1 = as recorded, .5 = half */
+  soundVolume: { stairs: .25, ice: .3 }, /* how loud each of your sound files plays, by the same names as sounds: 1 = as recorded, .5 = half */
   mediaDir: "media/",     /* folder for sound and video files named without a folder; "" = next to the HTML file */
   sounds: {
     stairs: "",            // walking down into the cave, e.g. "stairs.mp3"
     ice: "",               // raising the Smirnoff Ice, e.g. "item.mp3"
     doorbell: "",          // the doorbell, e.g. "dingdong.mp3"
-    gulp: "",              // each gulp while pounding the Ice; a list plays one at random, e.g. ["gulp1.mp3", "gulp2.mp3"]
+    gulp: "",              // gulping while pounding the Ice: one gulp, or a longer recording that plays through; a list plays one at random, e.g. ["gulp1.mp3", "gulp2.mp3"]
     burp: "",              // after the last gulp, e.g. "burp.mp3"
     burn: "",              // the joint catching; loops while the flame is on it, e.g. "burn.mp3"
     steal: "",             // a gift being stolen in the exchange; a list plays one at random
@@ -1403,17 +1403,24 @@ function sfx(n) {
   }
 }
 const CLIPS = {};
-function clip(key) { // plays one of CONFIG.sounds[key]; false means "nothing set (or the file is broken), use the built-in sound"
+function clip(key, keep) { // plays one of CONFIG.sounds[key]; false means "nothing set (or the file is broken), use the built-in sound". keep = if this sound is still playing, let it finish instead of starting it over
   const c = CONFIG.sounds && CONFIG.sounds[key], list = (Array.isArray(c) ? c : [c]).filter(u => u && CLIPS[u] !== false); if (!list.length) return false; if (!AU.on) return true;
+  if (keep) { const cur = CLIPS[CLIPS["last:" + key]], nd = CLIPNODE[key]; if ((cur && !cur.paused && !cur.ended) || (nd && AU.ctx && AU.ctx.currentTime < nd.end)) return true; }
   let i = Math.floor(Math.random() * list.length); if (list.length > 1 && list[i] === CLIPS["last:" + key]) i = (i + 1) % list.length; const src = list[i]; CLIPS["last:" + key] = src;
   const sv = (CONFIG.soundVolume || {})[key], vol = Math.max(0, Math.min(1, sv === undefined ? 1 : +sv));
   if (vol < 1 && AU.ctx) { /* a turned-down sound goes through the game's own mixer, because iPhones ignore the volume of a plain audio file */
-    const buf = CLIPBUF[src]; if (buf && buf !== 1) { const c = AU.ctx, n = c.createBufferSource(), gn = c.createGain(); n.buffer = buf; gn.gain.value = vol / .6; n.connect(gn); gn.connect(AU.master); n.start(); return true; }
+    const buf = CLIPBUF[src]; if (buf && buf !== 1) { const c = AU.ctx, n = c.createBufferSource(), gn = c.createGain(); n.buffer = buf; gn.gain.value = vol / .6; n.connect(gn); gn.connect(AU.master); n.start(); CLIPNODE[key] = { n, end: c.currentTime + buf.duration }; return true; }
     if (buf === undefined) clipLoad(src);
   }
   let a = CLIPS[src]; if (!a) { a = CLIPS[src] = new Audio(mediaUrl(src)); a.preload = "auto"; a.onerror = () => { CLIPS[src] = false; }; }
   a.volume = vol; try { a.currentTime = 0; } catch (e) {} const pr = a.play(); if (pr && pr.catch) pr.catch(() => {}); return true;
 }
+const CLIPNODE = {}; /* sound name -> the turned-down sound now playing, so it can be left to finish or cut short */
+function clipStop(key) { /* cut a sound short, e.g. the gulping when the burp arrives */
+  for (const src of [].concat((CONFIG.sounds || {})[key] || [])) { const a = CLIPS[src]; if (a && a.pause && !a.paused) a.pause(); }
+  const nd = CLIPNODE[key]; if (nd) { try { nd.n.stop(); } catch (e) {} delete CLIPNODE[key]; } }
+function clipLongDone(key) { /* true when the last sound played under this name was a longer recording (over half a second) and has run out */
+  const a = CLIPS[CLIPS["last:" + key]], nd = CLIPNODE[key]; if (nd) return nd.n.buffer.duration > .5 && AU.ctx.currentTime >= nd.end; return !!(a && a.duration > .5 && (a.ended || a.paused)); }
 const CLIPBUF = {}; /* file -> decoded sound, 1 while loading, false if it can't be loaded this way (the plain player is used instead) */
 function clipLoad(src) { CLIPBUF[src] = 1; try { fetch(mediaUrl(src)).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => AU.ctx.decodeAudioData(b)).then(buf => { CLIPBUF[src] = buf; }).catch(() => { CLIPBUF[src] = false; }); } catch (e) { CLIPBUF[src] = false; } }
 function clipWarm() { for (const [key, v] of Object.entries(CONFIG.soundVolume || {})) if (+v < 1) for (const src of [].concat((CONFIG.sounds || {})[key] || [])) if (src && CLIPBUF[src] === undefined) clipLoad(src); } /* get the turned-down sounds ready before they are first needed */
@@ -1487,8 +1494,8 @@ function caveTick(dt) {
   if (r.px === undefined) { r.px = 264; r.py = 446; r.dir = "up"; r.balls = []; r.want = -1; r.ct = -.8; r.side = 0; clip("stairs") || sfx("stairs"); }
   r.flash = Math.max(0, (r.flash || 0) - dt);
   if (r.hold > 0) { r.hold -= dt; r.moving = false; if (r.hold <= 0 && r.gotNow && !r.chugged) { r.chug = 3.2; r.chugged = 1; r.toast = CONFIG.text.chugStart; paintReach(); } }
-  else if (r.chug > 0) { const g0 = Math.floor(r.chug / .42); r.chug -= dt; r.moving = false; if (Math.floor(r.chug / .42) !== g0 && r.chug > .5) clip("gulp") || sfx("gulp");
-    if (r.chug <= 0) { const k = S.items.indexOf("ice"); if (k >= 0) S.items.splice(k, 1); S.hp = Math.min(S.maxHp, S.hp + CONFIG.items.ice.heal); paintHud(); clip("burp") || sfx("burp"); r.toast = CONFIG.text.chugDone; paintReach(); } }
+  else if (r.chug > 0) { const g0 = Math.floor(r.chug / .42); r.chug -= dt; r.moving = false; if (r.chug > .5 && (Math.floor(r.chug / .42) !== g0 || clipLongDone("gulp"))) clip("gulp", true) || sfx("gulp"); /* a recording longer than one gulp plays through, then straight through again, instead of starting over every gulp */
+    if (r.chug <= 0) { const k = S.items.indexOf("ice"); if (k >= 0) S.items.splice(k, 1); S.hp = Math.min(S.maxHp, S.hp + CONFIG.items.ice.heal); paintHud(); clipStop("gulp"); clip("burp") || sfx("burp"); r.toast = CONFIG.text.chugDone; paintReach(); } }
   else {
     let dx = 0, dy = 0; if (keys.size) { r.tx = undefined; if (keys.has("left")) dx--; if (keys.has("right")) dx++; if (keys.has("up")) dy--; if (keys.has("down")) dy++; }
     else if (r.tx !== undefined) { dx = r.tx - r.px; dy = r.ty - r.py; if (Math.hypot(dx, dy) < 4) { if (r.want >= 0) caveAnger(r); r.tx = undefined; r.want = -1; dx = dy = 0; } }
