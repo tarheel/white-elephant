@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-midi2song.py - convert a MIDI file into a song for White Elephant: The Game.
+midi2song.py - convert a MIDI file into a song for FAQuest: Revenge of the White Elephant.
 
   python3 midi2song.py tune.mid                     # prints the song
   python3 midi2song.py tune.mid --name disco > out.txt
@@ -79,7 +79,7 @@ def read_midi(path):
 def name(p): return NAMES[p % 12] + str(p // 12 - 1)
 
 def main():
-    ap = argparse.ArgumentParser(description="Convert a MIDI file into a song for White Elephant: The Game.")
+    ap = argparse.ArgumentParser(description="Convert a MIDI file into a song for FAQuest: Revenge of the White Elephant.")
     ap.add_argument("midi"); ap.add_argument("--name", default="mysong", help="name of the song in the game (letters only)")
     ap.add_argument("--bars", type=int, default=0, help="keep only this many 4/4 bars from the start (0 = whole file)")
     ap.add_argument("--skip-bars", type=int, default=0, help="skip this many bars at the start")
@@ -184,7 +184,7 @@ def main():
     body = "\n".join(out).rstrip().rstrip(",")
     body = body[body.index("{"):]                                     # just the song object
     block = "// --- song: %s ---\nCUSTOM_SONGS[%s] = %s;\n// --- end: %s ---\n" % (a.name, json.dumps(a.name), body, a.name)
-    head = "/* songs.js: your own songs for White Elephant: The Game. Made with midi2song.py; edit freely.\n   Pick which room plays which song in custom.js:  music: { \"Kitchen\": \"disco\" } */\nwindow.CUSTOM_SONGS = window.CUSTOM_SONGS || {};\n\n"
+    head = "/* songs.js: your own songs for FAQuest: Revenge of the White Elephant. Made with midi2song.py; edit freely.\n   Pick which room plays which song in custom.js:  music: { \"Kitchen\": \"disco\" } */\nwindow.CUSTOM_SONGS = window.CUSTOM_SONGS || {};\n\n"
     try: old = open(a.out).read()
     except FileNotFoundError: old = head
     if "window.CUSTOM_SONGS" not in old: old = head + old

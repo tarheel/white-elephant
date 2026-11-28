@@ -1,4 +1,4 @@
-/* custom.js: your own settings for White Elephant: The Game.
+/* custom.js: your own settings for FAQuest: Revenge of the White Elephant.
    Save this as custom.js in the same folder as the game's HTML file, then edit.
    When you download a newer HTML file, just replace the HTML: this file stays as it is.
 
@@ -55,6 +55,20 @@ window.CUSTOM = {
      {player} is replaced by the guest's name; {when}, {where} and {bring}
      by the party details just below.
      ====================================================================== */
+
+  // The first screen. title and subtitle are also the game's name on the browser tab and on the office laptop.
+  titleScreen: {
+    title: "FAQuest",
+    subtitle: "Revenge of the White Elephant",
+    blurb:
+      "Everything you need to know before the real party, hidden around the house. Collect every FAQ, then play a practice round.",
+    nameLabel: "Your name",
+    namePlaceholder: "Guest",
+    pickLabel: "Choose your fighter",
+    button: "Walk in",
+    hint: "Follow the dotted trail, or tap anywhere to walk there. Tap a person, cat, monster or object to bother it.",
+    hintKeys: "Keyboard: arrows and Space.", // shown only on computers
+  },
 
   // The party details, shown on the sign out front.
   party: {
@@ -298,16 +312,7 @@ window.CUSTOM = {
     coats: ["The coat closet. Also a prime location for Seven Minutes in Heaven."],
     toilet: ["If you see a cat drinking out of this, kindly stop it."],
     sink: ["Flush and wash and be on your way."],
-    bell: ["The doorbell."],
-    tv: [
-      "The TV is displaying art.",
-      "Below it, a fire. Stockings hung with care, and one hung with indifference.",
-    ],
-    fridge: ["The fridge. Mostly water at this point."],
-    counter: ["The bar. Drinks live here."],
-    island: ["The island. Every party ends up standing around it. This one will too."],
-    piano: ["A piano. If you can play, you may. If you can't, you also may, briefly."],
-    desk: ["A desk. Someone is definitely not checking work email on it."],
+    bell: ["The doorbell."], // only the game on the laptop shows this: the real bell just rings
   },
 
   // Narration, goals and short lines from around the house.
@@ -328,6 +333,7 @@ window.CUSTOM = {
       "You wake up on the sectional with full HP. Nobody mentions it.",
     ],
     catNeedFood: ["You have nothing a cat would want.", "There's a can of cat food in the fridge."],
+    catFoodGone: ["You have nothing a cat would want."], // after the can has been used
     catNoFood: ["Not interested. The cat food stays yours."],
     catFed: ["It worked! The way is open."],
     firesWon: ["The fires won. You wake up on the family room rug, oddly refreshed."],
@@ -345,6 +351,7 @@ window.CUSTOM = {
     goalDone: "Exchange survived",
     faqCard: "FAQ {n} of {total}",
     faqAll: "That's all {total}. You now know more about this party than the hosts do.",
+    nextCard: "Next", // the header on the card that announces each new goal
     bookTitle: "The FAQs",
     bookLocked: "Not found yet.",
     verdicts: [
@@ -528,7 +535,7 @@ window.CUSTOM = {
     },
     laptop: {
       title: "The office laptop. Someone left a game running.",
-      boot: "White Elephant: The Game. Arrows or tap to move. Walk into people and things.",
+      boot: "{game}. Arrows or tap to move. Walk into people and things.",
       inside: "A laptop. On its screen: an older version of this game.",
       deeper: [
         "A laptop inside the laptop. An even older build, so bad that it must have been made by a human.",

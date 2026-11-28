@@ -1,4 +1,4 @@
-# White Elephant: The Game
+# FAQuest: Revenge of the White Elephant
 
 A small browser game that doubles as the FAQ for our white elephant party. Everything is static files, served by GitHub Pages.
 

@@ -1,4 +1,4 @@
-/* songs.js: your own songs for White Elephant: The Game. Made with midi2song.py; edit freely.
+/* songs.js: your own songs for FAQuest: Revenge of the White Elephant. Made with midi2song.py; edit freely.
    Pick which room plays which song in custom.js:  music: { "Kitchen": "disco" } */
 window.CUSTOM_SONGS = window.CUSTOM_SONGS || {};
 
