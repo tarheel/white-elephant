@@ -66,7 +66,8 @@ window.CUSTOM = {
     "pickLabel": "Choose your fighter",
     "button": "Walk in",
     "hint": "Follow the dotted trail, or tap anywhere to walk there. Tap a person, cat, monster or object to bother it.",
-    "hintKeys": "Keyboard: arrows and Space."
+    "hintKeys": "Keyboard: arrows and Space.",
+    "music": "hall"
   },
 
   // The party details, shown on the sign out front.

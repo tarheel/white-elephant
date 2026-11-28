@@ -485,7 +485,8 @@ const CONFIG = {
     blurb: "Everything you need to know before the real party, hidden around the house. Collect every FAQ, then play a practice round.",
     nameLabel: "Your name", namePlaceholder: "Guest", pickLabel: "Choose your fighter", button: "Walk in",
     hint: "Follow the dotted trail, or tap anywhere to walk there. Tap a person, cat, monster or object to bother it.",
-    hintKeys: "Keyboard: arrows and Space." // shown only on computers
+    hintKeys: "Keyboard: arrows and Space.", // shown only on computers
+    music: "hall" // the song on this screen ("" for silence). Browsers only let sound begin after a first tap, click or key, so it starts then.
   },
 
   /* The exchange screen. speed: 1 = the original pace, lower = slower. openLead: how many seconds before the paper comes off
@@ -1362,7 +1363,7 @@ function auGen() { /* everything the tune plays goes through one bus, so a chang
   AU.pbus = sg ? sg.parts.map(p => { const b = c.createGain(); b.gain.value = ccAt(p, AU.step % p.ev.len); b.connect(AU.gen); return b; }) : null; AU.dbus = AU.gen;
 }
 function auWant() {
-  const room = (roomAt(S.x, S.y) || {}).name, fight = !!(B || ENC), name = !S.started ? null : fight ? "battle" : CONFIG.music[room] || "hall";
+  const room = (roomAt(S.x, S.y) || {}).name, fight = !!(B || ENC), name = !S.started ? CONFIG.titleScreen.music || null : fight ? "battle" : CONFIG.music[room] || "hall";
   const hi = S.started && S.high > 0, muf = S.started && !fight && CONFIG.muffled.includes(room);
   auSong(name); const c = AU.ctx; if (!c) return; const key = hi + "|" + muf + "|" + name; if (key === AU.key) return; AU.key = key;
   const n = c.currentTime, sg = SONGS[name];
@@ -1428,7 +1429,7 @@ function burnSound(on, dt) { /* the joint catching: your own file from sounds.bu
 }
 function paintSound() { $("snd").textContent = !AU.on ? "Sound: off" : AU.ctx && AU.ctx.state !== "running" ? "Sound: tap here" : "Sound: on"; }
 function auUnlock() { /* phones only let sound start from a finished tap, and can pause it again later */
-  if (!S || !S.started) return; auInit(); const c = AU.ctx; if (!c) return;
+  if (!S) return; auInit(); const c = AU.ctx; if (!c) return; /* this runs on the first screen too, so its music starts with the first tap or key */
   if (c.state !== "running") { try { c.resume().then(paintSound, () => {}); } catch (e) {} }
   if (!AU.kicked || c.state !== "running") { try { const k = c.createBufferSource(); k.buffer = c.createBuffer(1, 1, 22050); k.connect(c.destination); k.start(0); AU.kicked = 1; } catch (e) {} }
   if (AU.unlock && AU.unlock.paused) AU.unlock.play().catch(() => {});
@@ -2048,7 +2049,7 @@ function hotTarget(x, y) { /* generous tap areas for things whose picture is big
   return tv ? [tv.x + 1, tv.y] : null;
 }
 cv.addEventListener("pointerdown", tap);
-addEventListener("pointerdown", () => { if (S && S.started) auInit(); });
+addEventListener("pointerdown", () => { if (S) auInit(); });
 $("dialog").addEventListener("click", advanceDlg);
 addEventListener("pointerdown", () => { P.kbd = 0; }, true);
 const DESKTOP = matchMedia("(hover:hover) and (pointer:fine)");

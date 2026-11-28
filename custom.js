@@ -68,6 +68,7 @@ window.CUSTOM = {
     button: "Get started",
     hint: "Turn your sound on! Follow the dotted trail or tap anywhere to walk. Tap a person, creature, or object to interact with it.",
     hintKeys: "Keyboard: arrows and Space.", // shown only on computers
+    music: "hall", // the song on this screen ("" for silence); it starts with the first tap, click or key
   },
 
   // The party details, shown on the sign out front.
