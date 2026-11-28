@@ -361,6 +361,10 @@ window.CUSTOM = {
       "Not yet, {player}. You still have {need} to collect.",
       "Next: {next}."
     ],
+    "hostExtras": [
+      "One thing first, {player}: a few things around the house still have a \"!\" over them.",
+      "Feel free to wander around and check them out before we start. I'll be right here."
+    ],
     "hostReady": [
       "Everyone's here and nobody has left with the good snacks. Ready to do this?"
     ],
@@ -444,17 +448,9 @@ window.CUSTOM = {
 
   // Items you can pick up: their names and descriptions.
   items: {
-    "cookie": {
-      "name": "Cookie",
-      "note": "Restores 4 HP."
-    },
     "ice": {
       "name": "Smirnoff Ice",
       "note": "Restores 3 HP. You know the rules."
-    },
-    "cheese": {
-      "name": "Cheese cube",
-      "note": "Restores 6 HP. It was labeled FOR THE PARTY."
     },
     "lint": {
       "name": "Heroic lint",
@@ -484,9 +480,9 @@ window.CUSTOM = {
       "name": "Seltzer",
       "note": "Restores 2 HP. Hydration counts."
     },
-    "pickle": {
-      "name": "Mystery pickle",
-      "note": "Restores 1 HP. Undated."
+    "soylent": {
+      "name": "Soylent Green",
+      "note": "Restores 4 HP. It's made out of people!"
     },
     "catfood": {
       "name": "Cat food",
@@ -554,15 +550,15 @@ window.CUSTOM = {
       "name": "a jar of mystery pickles",
       "desc": "Homemade. Undated."
     },
-    "blanket": {
-      "short": "Enormous blanket",
-      "name": "an enormous soft blanket",
-      "desc": "It comes with a target for your back."
+    "book": {
+      "short": "Erotic fiction",
+      "name": "a volume of erotic fiction",
+      "desc": "Yikes. You've never even heard of some of these parts of the human anatomy."
     },
-    "gong": {
-      "short": "Desk gong",
-      "name": "a desk gong",
-      "desc": "Small gong, small mallet, large consequences."
+    "needle": {
+      "short": "Used needle",
+      "name": "a used hypodermic needle",
+      "desc": "What's the worst that could happen?"
     },
     "uke": {
       "short": "Emergency ukulele",

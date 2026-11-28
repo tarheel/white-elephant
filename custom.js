@@ -319,6 +319,11 @@ window.CUSTOM = {
   // Narration, goals and short lines from around the house.
   text: {
     hostNotYet: ["Not yet, {player}. You still have {need} to collect.", "Next: {next}."],
+    // said after the last FAQ, just before the offer, only if anything still has a "!" over it
+    hostExtras: [
+      'One thing first, {player}: a few things around the house still have a "!" over them.',
+      "Feel free to wander around and check them out before we start. I'll be right here.",
+    ],
     hostReady: ["Everyone's here and the crowd is getting restless. Ready to do this?"],
     hostAfter: ["Same time next year. Bring something worse."],
     locked: ["Locked. The doorbell is on the wall to your right."],
@@ -373,17 +378,9 @@ window.CUSTOM = {
 
   // Items you can pick up: their names and descriptions.
   items: {
-    cookie: {
-      name: "Cookie",
-      note: "delete me",
-    },
     ice: {
       name: "Smirnoff Ice",
       note: "You know the rules and so do I.",
-    },
-    cheese: {
-      name: "Cheese cube",
-      note: "delete me",
     },
     lint: {
       name: "Heroic lint",
@@ -413,9 +410,9 @@ window.CUSTOM = {
       name: "Seltzer",
       note: "Makes your insides feel tingly. Or maybe that's love?",
     },
-    pickle: {
-      name: "Mystery pickle",
-      note: "delete me",
+    soylent: {
+      name: "Soylent Green",
+      note: "It's made out of people!",
     },
     catfood: {
       name: "Cat food",
@@ -483,15 +480,15 @@ window.CUSTOM = {
       name: "a jar of mystery pickles",
       desc: "Homemade. Undated. Not sterile. May give you botulism.",
     },
-    blanket: {
-      short: "Enormous blanket",
-      name: "an enormous soft blanket",
-      desc: "It comes with a target for your back.",
+    book: {
+      short: "Erotic fiction",
+      name: "a volume of erotic fiction",
+      desc: "Yikes. You've never even heard of some of these parts of the human anatomy.",
     },
-    gong: {
-      short: "Desk gong",
-      name: "a desk gong",
-      desc: "Always. Be. Closing.",
+    needle: {
+      short: "Used needle",
+      name: "a used hypodermic needle",
+      desc: "What's the worst that could happen?",
     },
     uke: {
       short: "Emergency ukulele",

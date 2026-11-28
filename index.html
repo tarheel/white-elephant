@@ -493,7 +493,7 @@ const CONFIG = {
   exchangeAnim: { speed: .8, openLead: .5 },
 
   /* GIFTS. One is dealt per player. appeal 1-10 drives how badly the others want it.
-     icon: fish oil candle waffle tickets pickles blanket gong uke pillow (anything else draws a plain box). */
+     icon: fish oil candle waffle tickets pickles book needle uke pillow (anything else draws a plain box). */
   gifts: [
     { icon: "fish", short: "Singing wall fish",    name: "a singing wall fish",          desc: "Batteries included, regrettably.",            appeal: 5 },
     { icon: "oil", short: "Fancy olive oil",      name: "a bottle of fancy olive oil",  desc: "Someone here spent real money. Find them.",   appeal: 8 },
@@ -501,8 +501,8 @@ const CONFIG = {
     { icon: "waffle", short: "Cat waffle iron",      name: "a cat-shaped waffle iron",     desc: "Everyone in the room wants this.",            appeal: 9 },
     { icon: "tickets", short: "Scratch tickets",      name: "ten dollars of scratch tickets", desc: "There's a coin taped to the front.",        appeal: 7 },
     { icon: "pickles", short: "Mystery pickles",      name: "a jar of mystery pickles",     desc: "Homemade. Undated.",                          appeal: 2 },
-    { icon: "blanket", short: "Enormous blanket",     name: "an enormous soft blanket",     desc: "It comes with a target for your back.",       appeal: 8 },
-    { icon: "gong", short: "Desk gong",            name: "a desk gong",                  desc: "Small gong, small mallet, large consequences.", appeal: 6 },
+    { icon: "book", short: "Erotic fiction",       name: "a volume of erotic fiction",   desc: "Yikes. You've never even heard of some of these parts of the human anatomy.", appeal: 8 },
+    { icon: "needle", short: "Used needle",          name: "a used hypodermic needle",     desc: "What's the worst that could happen?",         appeal: 1 },
     { icon: "uke", short: "Emergency ukulele",    name: "an emergency ukulele",         desc: "Break glass in case of silence.",             appeal: 6 },
     { icon: "pillow", short: "Dog sequin pillow",    name: "a sequin pillow of a stranger's dog", desc: "Nobody knows whose dog.",              appeal: 4 }
   ],
@@ -511,15 +511,14 @@ const CONFIG = {
   /* LOOKS for people: skin, hair, hairStyle (short long bob bun curly pony bald), beard, glasses, shirt, top (sweater hoodie blazer vest dress),
      trim + pattern (zigzag dots), scarf, pants, hat (santa beanie antlers), prop (wine gift clipboard mug plate joint), tall, wide. */
   player: { hp: 10, speed: 14, // speed = squares walked per second once you get going (the first two squares from a standstill are slower)
+    reach: 2.5, // keyboard: Space uses the nearest person or thing within this many squares when nothing is right in front of you (1 = only what you're touching)
     looks: [ // the characters offered on the first screen
       { skin: "#e8b990", hair: "#3a2a20", hairStyle: "short", shirt: "#f3e6c8", trim: "#b3273a", pattern: "zigzag", pants: "#3b4a7a", hat: "santa" },
       { skin: "#e8b990", hair: "#8a4f2a", hairStyle: "lob", shirt: "#2f7a52", top: "dress", trim: "#f3e6c8", pattern: "zigzag", tights: "#f3e6c8", shoes: "#7a2a2a", hat: "santa" },
       { skin: "#8a5a3c", hair: "#17110e", hairStyle: "curly", shirt: "#3f6f9a", top: "hoodie", trim: "#f3e6c8", pants: "#4a4a55", hat: "santa" } ] },
   faintAt: { x: 10, y: 58 },   // where you wake up after losing a fight
   items: {                     // heal: HP restored when eaten (0 = trophy)
-    cookie:    { name: "Cookie",          heal: 4, note: "Restores 4 HP." },
     ice:       { name: "Smirnoff Ice",    heal: 3, note: "Restores 3 HP. You know the rules." },
-    cheese:    { name: "Cheese cube",     heal: 6, note: "Restores 6 HP. It was labeled FOR THE PARTY." },
     lint:      { name: "Heroic lint",     heal: 0, note: "A trophy. Do not eat it." },
     bulb:      { name: "Spare bulb",      heal: 0, note: "A trophy. The one bulb that worked." },
     slice:     { name: "Fruitcake slice", heal: 1, note: "Restores 1 HP. Costs some dignity." },
@@ -527,7 +526,7 @@ const CONFIG = {
     pizza:     { name: "Cold pizza",      heal: 5, note: "Restores 5 HP. Better cold. This is not up for debate." },
     eggnog:    { name: "Eggnog",          heal: 4, note: "Restores 4 HP. Thick." },
     seltzer:   { name: "Seltzer",         heal: 2, note: "Restores 2 HP. Hydration counts." },
-    pickle:    { name: "Mystery pickle",  heal: 1, note: "Restores 1 HP. Undated." },
+    soylent:   { name: "Soylent Green",   heal: 4, note: "Restores 4 HP. It's made out of people!" },
     catfood:   { name: "Cat food",        heal: 0, note: "Not for you. Someone smaller might want it." }, // heal 0 = you can't eat it
     red:       { name: "Glass of red",    heal: 3, note: "Restores 3 HP. Goes with everything on the island." },
     white:     { name: "Glass of white",  heal: 3, note: "Restores 3 HP. Chilled, unlike the conversation about steal rules." },
@@ -562,13 +561,13 @@ const CONFIG = {
       { item: "water", kind: "bottle", x: 96, y: 230, color: "#9fd3e6", label: "#ffffff" }, { item: "water", kind: "bottle", x: 140, y: 230, color: "#9fd3e6", label: "#ffffff" }, { item: "water", kind: "bottle", x: 262, y: 336, color: "#9fd3e6", label: "#ffffff" },
       { item: "catfood", kind: "catcan", x: 116, y: 444, color: "#2a9d8f" } ] },
     food: { title: "The food, on the island. Tap something to take it.", items: [
-      { item: "platter", kind: "plate", x: 104, y: 250, tag: "FOR THE PARTY" }, { item: "cookie", kind: "plate", x: 256, y: 250, tag: "COOKIES" },
-      { item: "cheese", kind: "wedge", x: 62, y: 352 }, { item: "cheese", kind: "wedge", x: 116, y: 352 }, { item: "pickle", kind: "jar", x: 180, y: 356, color: "#7a9a3a" }, { item: "pizza", kind: "slice", x: 244, y: 352 }, { item: "pizza", kind: "slice", x: 300, y: 352 },
-      { item: "pizza", kind: "slice", x: 70, y: 452 }, { item: "cheese", kind: "wedge", x: 132, y: 452 }, { item: "pickle", kind: "jar", x: 232, y: 456, color: "#c8a03a" }, { item: "cheese", kind: "wedge", x: 294, y: 452 } ] },
+      { item: "platter", kind: "plate", x: 104, y: 250, tag: "FOR THE PARTY" }, { item: "platter", kind: "plate", x: 256, y: 250 },
+      { item: "pizza", kind: "slice", x: 62, y: 352 }, { item: "pizza", kind: "slice", x: 121, y: 352 }, { item: "pizza", kind: "slice", x: 180, y: 352 }, { item: "pizza", kind: "slice", x: 239, y: 352 }, { item: "pizza", kind: "slice", x: 298, y: 352 },
+      { item: "soylent", kind: "bottle", x: 100, y: 458, color: "#5f9e3f", label: "#f3e6c8", squat: true, text: "SOYLENT" }, { item: "soylent", kind: "bottle", x: 180, y: 458, color: "#5f9e3f", label: "#f3e6c8", squat: true, text: "SOYLENT" }, { item: "soylent", kind: "bottle", x: 260, y: 458, color: "#5f9e3f", label: "#f3e6c8", squat: true, text: "SOYLENT" } ] },
     bar: { title: "The bar. Tap a drink to take it.", items: [
       { item: "red", kind: "bottle", x: 52, y: 330, color: "#3a1420", label: "#b3273a" }, { item: "white", kind: "bottle", x: 96, y: 330, color: "#b9c98a", label: "#f3e6c8" }, { item: "bubbly", kind: "bottle", x: 140, y: 330, color: "#1f4a3a", label: "#e2a93b", foil: true },
       { item: "whiskey", kind: "bottle", x: 192, y: 330, color: "#a8622e", label: "#17140f", squat: true }, { item: "cider", kind: "bottle", x: 244, y: 330, color: "#d9a441", label: "#3f9a66" }, { item: "beer", kind: "can", x: 286, y: 330, color: "#e2a93b" }, { item: "beer", kind: "can", x: 316, y: 330, color: "#e2a93b" },
-      { item: "eggnog", kind: "carton", x: 62, y: 448, color: "#f3e6c8", label: "NOG" }, { item: "seltzer", kind: "can", x: 118, y: 446, color: "#e8892b" }, { item: "seltzer", kind: "can", x: 226, y: 446, color: "#5fb0a0" }, { item: "seltzer", kind: "can", x: 258, y: 446, color: "#d96a9a" }, { item: "red", kind: "bottle", x: 306, y: 452, color: "#3a1420", label: "#b3273a" } ] },
+      { item: "eggnog", kind: "carton", x: 62, y: 448, color: "#f3e6c8", label: "NOG" }, { item: "seltzer", kind: "can", x: 118, y: 446, color: "#e8892b" }, { item: "seltzer", kind: "can", x: 226, y: 446, color: "#5fb0a0" }, { item: "seltzer", kind: "can", x: 258, y: 446, color: "#d96a9a" }, { item: "soylent", kind: "bottle", x: 306, y: 452, color: "#5f9e3f", label: "#f3e6c8", squat: true, text: "SOYLENT" } ] },
     cave: { title: "A cave. In the hallway. Sure. Walk around.", cave: true, items: [], say: ["IT'S DANGEROUS TO GO", "ALONE! TAKE THIS."], got: ["YOU'VE BEEN ICED.", "TAKE A KNEE."], again: ["ONE PER CUSTOMER.", ""],
             look: { skin: "#e8c9a8", hair: "#f2f2f2", hairStyle: "bald", beard: "#f6f6f6", shirt: "#7a2a2a", pattern: "plaid", trim: "#d9b98a", pants: "#4a4a55", prop: "mug" } },
     piano: { title: "The piano. Recently tuned. Go on.", piano: true, items: [],
@@ -608,6 +607,7 @@ const CONFIG = {
 
   text: {
     hostNotYet: ["Not yet, {player}. You still have {need} to collect.", "Next: {next}."],
+    hostExtras: ["One thing first, {player}: a few things around the house still have a \"!\" over them.", "Feel free to wander around and check them out before we start. I'll be right here."], // said after the last FAQ only if any "!" is left
     hostReady: ["Everyone's here and nobody has left with the good snacks. Ready to do this?"],
     hostAfter: ["Same time next year. Bring something worse."],
     // short lines from around the house
@@ -782,13 +782,15 @@ function questGo() { /* the goal button: walk to the next stop and use it */
   if (sp.npc) return goTo(sp.npc.x, sp.npc.y, { type: "npc", id: sp.npc.def.id, wide: sp.npc.def.wide });
   const tl = sp.tiles.find(([a, b]) => Math.abs(G.end[0] - a) + Math.abs(G.end[1] - b) <= 1) || sp.tiles[0]; goTo(tl[0], tl[1]);
 }
+function extrasLeft() { /* everything that still has a "!" over it: close-up views nobody has opened, and people and animals nobody has talked to */
+  return (CONFIG.marks || []).filter(v => !S.viewed[v] && questSpots({ view: v })[0]).concat(live.filter(n => n.def.kind !== "monster" && !n.def.host && !S.talked[n.def.id]).map(n => n.def.id)); }
 function showFaq(id) { /* the card for a stop just collected; the last one hands over to the host */
   const f = FAQS[id], n = faqCount(), total = QUEST.length, h = hostDef(), last = !questNext();
   sfx("level");
   say(fill(CONFIG.text.faqCard, { n, total }), [].concat(f.text), { card: f.title, then: () => {
     S.seen[id] = 1; paintHud();
     if (!last || S.fq.length || S.done) return; const all = [fill(CONFIG.text.faqAll, { total })];
-    if (h && questFor("npc", h.id) === id) say(h.name, all.concat(CONFIG.text.hostReady), { choices: hostChoices() }); else say("", all);
+    if (h && questFor("npc", h.id) === id) say(h.name, all.concat(extrasLeft().length ? CONFIG.text.hostExtras : [], CONFIG.text.hostReady), { choices: hostChoices() }); else say("", all);
   } });
 }
 const hostChoices = () => [{ label: "Start the exchange", fn: startExchange }, { label: "Not yet", alt: true }];
@@ -840,18 +842,26 @@ function interact(t) {
     else say("", lines);
   }
 }
-function facingTarget() { // what Space would use right now, or null if there is nothing there
+function facingTarget() { // the person or thing right in front of you, or null if there is nothing there
   const d = DIRS.find(d => d[2] === P.dir), tx = S.x + d[0], ty = S.y + d[1];
   const n = live.find(l => Math.min(Math.abs(l.x - S.x), l.def.wide ? Math.abs(l.x + 1 - S.x) : 99) + Math.abs(l.y - S.y) <= 1 && (l.def.kind !== "person" || (l.x === tx && l.y === ty)))
     || live.find(l => Math.abs(l.x - S.x) + Math.abs(l.y - S.y) === 1);
   if (n) return { type: "npc", n };
   const ch = thingAt(tx, ty); if (CONFIG.views[ch] || CONFIG.objects[ch] || ch === "bell" || (ch === "D" && !S.door)) return { type: "tile", x: tx, y: ty }; return null;
 }
+let NEAR = { key: "", t: null };
+function nearTarget() { /* nothing right in front of you: the closest thing worth using within player.reach squares, as long as you could walk up to it in a few steps (so never through a wall) */
+  const R = CONFIG.player.reach, key = S.x + "," + S.y + "," + P.dir + "," + ((performance.now() / 250) | 0); if (!(R > 1)) return null; if (NEAR.key === key) return NEAR.t; NEAR.key = key; NEAR.t = null;
+  const f = DIRS.find(d => d[2] === P.dir), c = [], add = (t, x, y) => { const dx = x - S.x, dy = y - S.y, d = Math.hypot(dx, dy); if (d && d <= R) c.push({ t, x, y, s: d - .6 * (dx * f[0] + dy * f[1]) / d }); };
+  for (const l of live) { add({ type: "npc", n: l }, l.x, l.y); if (l.def.wide) add({ type: "npc", n: l }, l.x + 1, l.y); }
+  const r = Math.ceil(R); for (let y = S.y - r; y <= S.y + r; y++) for (let x = S.x - r; x <= S.x + r; x++) { const ch = thingAt(x, y); if (CONFIG.views[ch] || CONFIG.objects[ch] || ch === "bell" || (ch === "D" && !S.door)) add({ type: "tile", x, y }, x, y); }
+  if (!c.length) return null; const seen = new Set([S.x + "," + S.y]); let edge = [[S.x, S.y]]; /* the squares you could step to in a few moves */
+  for (let i = 0; i < r; i++) { const nx = []; for (const [x, y] of edge) for (const [dx, dy] of DIRS) { const k = (x + dx) + "," + (y + dy); if (!seen.has(k) && passable(x + dx, y + dy)) { seen.add(k); nx.push([x + dx, y + dy]); } } edge = nx; }
+  c.sort((a, b) => a.s - b.s); const hit = c.find(k => DIRS.some(([dx, dy]) => seen.has((k.x + dx) + "," + (k.y + dy)))); return NEAR.t = hit ? hit.t : null; }
+const spaceTarget = () => facingTarget() || nearTarget(); // what Space would use right now
 function interactFacing() {
-  const d = DIRS.find(d => d[2] === P.dir), tx = S.x + d[0], ty = S.y + d[1];
-  const n = live.find(l => Math.min(Math.abs(l.x - S.x), l.def.wide ? Math.abs(l.x + 1 - S.x) : 99) + Math.abs(l.y - S.y) <= 1 && (l.def.kind !== "person" || (l.x === tx && l.y === ty)))
-    || live.find(l => Math.abs(l.x - S.x) + Math.abs(l.y - S.y) === 1);
-  if (n) interact({ type: "npc", id: n.def.id }); else interact({ type: "tile", x: tx, y: ty });
+  const d = DIRS.find(d => d[2] === P.dir), t = spaceTarget();
+  if (t) interact(t.type === "npc" ? { type: "npc", id: t.n.def.id } : t); else interact({ type: "tile", x: S.x + d[0], y: S.y + d[1] });
 }
 
 /* ------------------------------------------------------------ the front door */
@@ -1744,13 +1754,13 @@ function drawItem(it, x, y) {
     for (const sx of [-1, 1]) { seg("#fff6e0", .5, x + sx * 3, y - h / 2 + 2.2, x + sx * 9, y - h / 2 + 1.2); seg("#fff6e0", .5, x + sx * 3, y - h / 2 + 3, x + sx * 9, y - h / 2 + 3.8); }
     g.fillStyle = "#fff6e0"; g.font = "700 5.4px ui-monospace, Menlo, monospace"; g.textAlign = "center"; g.fillText("CAT", x - 16.4, y - h / 2 + 1.8); g.fillText("FOOD", x + 16, y - h / 2 + 1.8);
     ell("#dfe5e6", x, y - h, w / 2, 5); ell("#b9c1c3", x, y - h, w / 2 - 3, 3.6); ell("#dfe5e6", x, y - h - .4, w / 2 - 5, 2.8); ell("#8e9698", x + 7, y - h - .2, 4.2, 1.5); ell("#dfe5e6", x + 7, y - h - .2, 2.4, .8); rr("rgba(255,255,255,.35)", x0 + 3, y - h + 6, 2.4, h - 11, 1.2); }
-  else if (it.kind === "bottle") { const h = it.squat ? 60 : 84, w = it.squat ? 32 : 24; rr(shade(c, -.3), x - w / 2, y - h * .62, w, h * .62, 6); rr(c, x - w / 2, y - h * .62, w * .7, h * .62, 6); poly(c, [[x - w / 2, y - h * .58], [x - 5, y - h * .8], [x + 5, y - h * .8], [x + w / 2 - 2, y - h * .58]]); rr(c, x - 5, y - h, 10, h * .24, 2); rr(it.foil ? "#e2a93b" : "#17140f", x - 5.5, y - h - 2, 11, it.foil ? 17 : 6, 2); g.fillStyle = it.label; g.fillRect(x - w / 2, y - h * .46, w, h * .26); rr("rgba(255,255,255,.35)", x - w / 2 + 3, y - h * .56, 3, h * .5, 1.5); }
+  else if (it.kind === "bottle") { const h = it.squat ? 60 : 84, w = it.squat ? 32 : 24; rr(shade(c, -.3), x - w / 2, y - h * .62, w, h * .62, 6); rr(c, x - w / 2, y - h * .62, w * .7, h * .62, 6); poly(c, [[x - w / 2, y - h * .58], [x - 5, y - h * .8], [x + 5, y - h * .8], [x + w / 2 - 2, y - h * .58]]); rr(c, x - 5, y - h, 10, h * .24, 2); rr(it.foil ? "#e2a93b" : "#17140f", x - 5.5, y - h - 2, 11, it.foil ? 17 : 6, 2); g.fillStyle = it.label; g.fillRect(x - w / 2, y - h * .46, w, h * .26); if (it.text) { g.fillStyle = shade(c, -.45); g.font = "700 6.4px ui-monospace, Menlo, monospace"; g.textAlign = "center"; g.fillText(it.text, x, y - h * .46 + h * .13 + 2.3); } rr("rgba(255,255,255,.35)", x - w / 2 + 3, y - h * .56, 3, h * .5, 1.5); }
   else if (it.kind === "carton") { rr(shade(c, -.15), x - 17, y - 44, 34, 44, 2); rr(c, x - 17, y - 44, 26, 44, 2); poly(shade(c, -.08), [[x - 17, y - 44], [x, y - 58], [x + 17, y - 44]]); rr("#e9dcc3", x - 8, y - 60, 16, 4, 1); rr("#b3273a", x - 14, y - 34, 28, 14, 2); g.fillStyle = "#fffaf0"; g.font = "700 10px ui-monospace, monospace"; g.textAlign = "center"; g.fillText(it.label || "", x, y - 23.5); }
   else if (it.kind === "jar") { rr("rgba(190,220,215,.95)", x - 17, y - 38, 34, 38, 6); rr(c, x - 14, y - 32, 28, 30, 4); for (let i = 0; i < 4; i++) ell(shade(c, -.25), x - 9 + i * 6, y - 14 - (i % 2) * 8, 3, 7, .3); rr("#c9a035", x - 15, y - 44, 30, 8, 2); rr("rgba(255,255,255,.4)", x - 13, y - 34, 3, 28, 1.5); }
   else if (it.kind === "wedge") { poly("#d99a2b", [[x - 22, y], [x + 22, y], [x + 22, y - 18], [x - 6, y - 30]]); poly("#f2c84a", [[x - 22, y], [x + 22, y - 18], [x - 6, y - 30]]); ell("#d99a2b", x - 2, y - 14, 3.4, 2.6); ell("#d99a2b", x + 9, y - 14, 2.2, 1.8); ell("#b97d1c", x + 10, y - 6, 3, 2.4); }
   else if (it.kind === "slice") { poly("#c98a3a", [[x - 22, y - 30], [x + 22, y - 30], [x, y]]); poly("#f2c84a", [[x - 17, y - 27], [x + 17, y - 27], [x, y - 4]]); rr("#b97d1c", x - 23, y - 36, 46, 8, 4); ell("#c8321e", x - 6, y - 20, 4, 4); ell("#c8321e", x + 6, y - 21, 3.6, 3.6); ell("#c8321e", x, y - 11, 3, 3); }
   else { ell("#c9d0d1", x, y - 4, 46, 9); ell("#fffaf0", x, y - 6, 46, 9); ell("#e9e4da", x, y - 6, 36, 6);
-    for (let i = 0; i < 7; i++) { const px = x - 27 + i * 9; if (it.item === "cookie") { ell("#b9783f", px, y - 9 - (i % 2) * 3, 6, 4); ell("#5e3820", px - 1, y - 10 - (i % 2) * 3, 1.2, 1); } else { rr(i % 2 ? "#f2c84a" : "#fff3d2", px - 4, y - 16 - (i % 2) * 2, 8, 8, 1.5); if (i % 3 === 0) ell("#c8321e", px, y - 19, 3, 3); } }
+    for (let i = 0; i < 7; i++) { const px = x - 27 + i * 9; rr(i % 2 ? "#f2c84a" : "#fff3d2", px - 4, y - 16 - (i % 2) * 2, 8, 8, 1.5); if (i % 3 === 0) ell("#c8321e", px, y - 19, 3, 3); }
     if (it.tag) { seg("#8a5c3c", 1.5, x + 31, y - 8, x + 31, y - 34); g.font = "700 8px ui-monospace, monospace"; const tw = Math.max(40, g.measureText(it.tag).width + 10); rr("#fffaf0", x + 31 - tw / 2, y - 46, tw, 13, 2); g.fillStyle = "#b3273a"; g.textAlign = "center"; g.fillText(it.tag, x + 31, y - 36.5); } }
 }
 const FX = [-15.2, -5.1, 5.1, 15], FL = [27, 34, 31.5, 23], FW = [9.6, 10.2, 9.9, 8.7], FR = [-.11, -.035, .04, .13];
@@ -1901,8 +1911,16 @@ function drawGiftIcon(key, x, y, s) {
     case "waffle": rr("#17140f", 11, -16, 11, 4.4, 2.2); poly("#2a2c2e", [[-13, -22], [-11.5, -31], [-5, -25]]); poly("#2a2c2e", [[13, -22], [11.5, -31], [5, -25]]); ell("#17140f", 0, -13, 15.4, 13.4); ell("#3a3f42", 0, -14, 14, 12); for (let i = -1; i < 2; i++) { seg("#17140f", 1.2, i * 5, -23.4, i * 5, -4.6); seg("#17140f", 1.2, -11.4, -14 + i * 5, 11.4, -14 + i * 5); } ell("#e2a93b", -5, -18, 1.4, 1.4); ell("#e2a93b", 5, -18, 1.4, 1.4); break;
     case "tickets": for (let i = 0; i < 3; i++) { g.save(); g.translate(0, -3); g.rotate((i - 1) * .34); rr(["#b3273a", "#2f7a52", "#d9a441"][i], -7, -29, 14, 25, 2); rr("#fffaf0", -5, -26, 10, 5, 1); for (let k = 0; k < 4; k++) ell("#c9d0d1", -3 + (k % 2) * 6, -15 + ((k / 2) | 0) * 6, 2.2, 2.2); g.restore(); } ell("#8e9698", 11.6, -4.4, 4.6, 4.6); ell("#c9d0d1", 11, -5, 4, 4); break;
     case "pickles": rr("rgba(190,220,215,.95)", -11, -27, 22, 27, 5); rr("#7a9a3a", -9, -23, 18, 21, 3.4); for (let i = 0; i < 3; i++) ell("#5d7a2a", -5 + i * 5, -12 - (i % 2) * 5, 2.4, 6, .3); rr("#c9a035", -10.4, -31.4, 20.8, 6.4, 2); rr("#fffaf0", -5, -19, 10, 9, 1.4); g.fillStyle = "#b3273a"; g.font = "700 8px ui-monospace, monospace"; g.textAlign = "center"; g.fillText("?", 0, -11.6); break;
-    case "blanket": for (let i = 0; i < 3; i++) { rr(["#34506e", "#42668c", "#5380ab"][i], -16 + i, -10.5 - i * 9, 32 - i * 2, 10.5, 4.4); seg("rgba(255,255,255,.3)", .9, -13 + i, -5.4 - i * 9, 13 - i, -5.4 - i * 9); for (let k = 0; k < 4; k++) seg("rgba(255,255,255,.22)", .9, -10 + k * 7, -9.6 - i * 9, -10 + k * 7, -1.4 - i * 9); } break;
-    case "gong": seg("#4a2e1e", 2.6, -13, 0, -13, -33); seg("#4a2e1e", 2.6, 13, 0, 13, -33); seg("#4a2e1e", 2.6, -16, -33, 16, -33); seg("#17140f", .7, -5, -33, -5, -26); seg("#17140f", .7, 5, -33, 5, -26); ell("#a8822a", 0, -16.4, 10.6, 10.6); ell("#d9b84a", -.6, -17, 9.8, 9.8); ell("#f0d87a", -3, -20, 4.6, 4.6); ell("#a8822a", 0, -17, 2.6, 2.6); seg("#8a5c3c", 1.6, 17, -2, 22, -15); ell("#b3273a", 22.4, -16.4, 3, 3); break;
+    case "book": /* a paperback with the kind of cover you turn face down on the train */
+      g.save(); g.translate(0, -1); g.rotate(-.1); rr("#f3e6c8", -9.4, -31, 21, 30.4, 1.6); for (let i = 0; i < 4; i++) seg("#cbbd9f", .4, 11, -27 + i * 6.6, 11, -23.6 + i * 6.6); rr("#7a1436", -12, -32, 22, 32, 2); rr("#c2265a", -9.6, -32, 19.6, 32, 2);
+      rr("#e2a93b", -6.4, -29.4, 13.6, 2.2, 1); rr("#e2a93b", -4, -26, 8.8, 1.3, .6);
+      ell("#ff9fbd", -2.7, -17.4, 3.5, 3.5); ell("#ff9fbd", 3.5, -17.4, 3.5, 3.5); poly("#ff9fbd", [[-6, -16], [6.8, -16], [.4, -8.6]]); ell("#ffd3e0", -3.6, -18.6, 1.1, 1.1);
+      g.fillStyle = "#ffe38a"; g.font = "700 5.6px ui-monospace, Menlo, monospace"; g.textAlign = "center"; g.fillText("XXX", .3, -2.8); g.restore(); break;
+    case "needle": /* a syringe, tip down, still dripping */
+      ell("#8f1f2e", -9.4, -.6, 4.4, 1.3); ell("#b3273a", -9.8, -.9, 3.2, .8); poly("#b3273a", [[-9.6, -8.2], [-8.5, -5.4], [-10.7, -5.4]]); ell("#b3273a", -9.6, -5, 1.2, 1.3); ell("#b3273a", -9.5, -10.6, .8, .9);
+      g.save(); g.translate(2.2, -27.4); g.rotate(.6); seg("#dfe5e6", 1, 0, 9.4, 0, 20); seg("#8e9698", .4, .5, 9.4, .5, 19); rr("#8e9698", -1.7, 6.4, 3.4, 3.2, .7);
+      rr("#c9d0d1", -1, -21, 2, 10, .6); rr("#8e9698", -5, -22.6, 10, 2.4, 1.1); rr("#8e9698", -6.2, -12.4, 12.4, 2.2, 1); rr("rgba(223,233,238,.96)", -3.7, -10.4, 7.4, 17, 1.5); rr("#8e9698", -3, -10, 6, 2.4, .5); rr("#b3273a", -2.7, 1.4, 5.4, 4.6, .9); bx("#7a1420", -2.7, 1.4, 5.4, .8);
+      for (let i = 0; i < 4; i++) seg("#8e9698", .45, -3.7, -6.4 + i * 3, -1, -6.4 + i * 3); rr("rgba(255,255,255,.6)", 1.6, -9.4, 1.1, 14.6, .5); g.restore(); break;
     case "uke": rr("#3a2a20", -3.2, -42, 6.4, 6, 1.4); rr("#5a3a26", -2.2, -38, 4.4, 20, 1); ell("#a8743a", 0, -9.4, 9.8, 9.2); ell("#c98f4a", 0, -10, 9, 8.6); ell("#d9a05a", 0, -19.6, 6.6, 6.2); ell("#3a2a20", 0, -13.4, 2.8, 2.8); rr("#3a2a20", -3.4, -6.4, 6.8, 2, .8); for (let i = -1; i < 2; i++) seg("rgba(255,255,255,.7)", .5, i * 1.2, -38, i * 1.2, -5.4); break;
     case "pillow": rr("#8a78a8", -15.6, -28.6, 31.2, 27, 7.4); rr("#b9a7d6", -15, -28.6, 28.4, 26, 7); for (let i = 0; i < 26; i++) ell(["#fff3d2", "#e2a93b", "#d96a9a", "#7de0ff"][i % 4], -12 + prn(i, 4) * 24, -26 + prn(i, 6) * 21, .9, .9); ell("#5a4a3a", -7, -18.6, 3, 4.6, -.4); ell("#5a4a3a", 7, -18.6, 3, 4.6, .4); ell("#7a6650", 0, -14.6, 7.4, 6.6); ell("#d8c9a8", 0, -12, 3.6, 2.8); ell("#17140f", 0, -13, 1.3, 1); ell("#17140f", -2.8, -16.4, .9, .9); ell("#17140f", 2.8, -16.4, .9, .9); break;
     default: rr("#8a5c3c", -12, -22, 24, 22, 3); rr("#b98a58", -12, -22, 20, 22, 3); seg("#5e3820", 1.2, -12, -11, 12, -11);
@@ -2040,7 +2058,7 @@ addEventListener("keydown", e => { if (/^Arrow|^[wasd ]$/i.test(e.key)) P.kbd = 
   if (!S.started || B || (RV && !RV.def.cave && !RV.def.laptop) || e.target.tagName === "INPUT" || !$("exchange").hidden || !$("end").hidden) return;
   const k = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right" }[e.key];
   if (k) { e.preventDefault(); if (!dlg) { keys.add(k); P.path = []; P.pending = null; if (!RV) S.keys.arrows = 1; } }
-  else if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (e.repeat) return; if (e.key === " " && !RV && (dlg || facingTarget())) S.keys.space = 1; if (RV && RV.def.laptop) { const m = RV.m; if (m) { m.bump = ""; lapUse(m, m.x + m.dx, m.y + m.dy); } return; } if (RV) { if (RV.py < CAVE.top + 14 && CAVE.fires.some(fx => Math.abs(RV.px - fx) < 34)) caveAnger(RV); return; } if (dlg) advanceDlg(); else interactFacing(); }
+  else if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (e.repeat) return; if (e.key === " " && !RV && (dlg || spaceTarget())) S.keys.space = 1; if (RV && RV.def.laptop) { const m = RV.m; if (m) { m.bump = ""; lapUse(m, m.x + m.dx, m.y + m.dy); } return; } if (RV) { if (RV.py < CAVE.top + 14 && CAVE.fires.some(fx => Math.abs(RV.px - fx) < 34)) caveAnger(RV); return; } if (dlg) advanceDlg(); else interactFacing(); }
 });
 addEventListener("keyup", e => { const k = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right" }[e.key]; if (k) keys.delete(k); });
 addEventListener("blur", () => keys.clear());
@@ -2406,14 +2424,14 @@ const F = {
     for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) { const bxx = cx - 6 + c * 12, by = 7.6 + r * 9.4; ell("#0d0d0f", bxx, by, 4.2, 4.2); g.strokeStyle = "#55595c"; g.lineWidth = .6; g.beginPath(); g.ellipse(bxx, by, 3.2, 3.2, 0, 0, 6.2832); g.stroke(); seg("#55595c", .6, bxx - 4, by, bxx + 4, by); seg("#55595c", .6, bxx, by - 4, bxx, by + 4); ell("#17140f", bxx, by, 1.2, 1.2); }
     for (let c = 0; c < 6; c++) ell("#8e9698", cx - 8.4 + c * 3.4, 31.2, .7, .7);
     ell("#8f1d14", cx + 6.4, 8, 4.4, 4.4); ell("#c8321e", cx + 6, 7.6, 4, 4); ell("#e04a30", cx + 5.4, 7, 2.6, 2.6); ell("#17140f", cx + 6, 7.6, .7, .7); ell("#2a2420", cx - 6, 26.6, 3.4, 3.4); ell("#4a3526", cx - 6, 26.4, 2.6, 2.6); seg("#2a2420", 1.2, cx - 3, 28.4, cx + .4, 30.4);
-    /* the spread, top to bottom: party platter, pizza, cookies; cheese board and plates to the left; pickles, chips and cups to the right */
+    /* the spread, top to bottom: party platter, pizza, another platter; a board of slices and plates to the left; Soylent, chips and cups to the right */
     ell("rgba(0,0,0,.2)", cx + .4, 44.6, 7.4, 4.4); ell("#d9dee0", cx, 44.2, 7.4, 4.4); ell("#fdfbf6", cx, 43.8, 7, 4); for (let i = 0; i < 7; i++) rr(["#f2c84a", "#fff3c9", "#c8321e", "#8aa56f"][i % 4], cx - 5.4 + i * 1.6, 42.6 + (i % 2) * 1.5, 1.5, 1.5, .4);
     ell("rgba(0,0,0,.2)", cx + .4, 57, 6, 6); ell("#c9924a", cx, 56.4, 6, 6); ell("#f2c84a", cx, 56.4, 5, 5); for (const [ox, oy] of [[-2, -2], [2.2, -1], [-.6, 1.8], [2.4, 2.4], [-2.8, 1], [.4, -3]]) ell("#c8321e", cx + ox, 56.4 + oy, .9, .9); for (let i = 0; i < 4; i++) seg("rgba(140,80,30,.5)", .4, cx - Math.cos(i * .785) * 5, 56.4 - Math.sin(i * .785) * 5, cx + Math.cos(i * .785) * 5, 56.4 + Math.sin(i * .785) * 5);
-    ell("#8a6038", cx + .4, 69.6, 5, 5); ell("#fdfbf6", cx, 69, 4.6, 4.6); for (const [ox, oy] of [[-1.6, -1], [1.4, -.6], [-.2, 1.4]]) { ell("#c8621e", cx + ox + .2, 69.2 + oy, 1.9, 1.9); ell("#f29a4a", cx + ox, 69 + oy, 1.7, 1.7); ell("#6b3a22", cx + ox - .4, 68.8 + oy, .35, .35); ell("#6b3a22", cx + ox + .5, 69.3 + oy, .35, .35); }
+    ell("#8a6038", cx + .4, 69.6, 5, 5); ell("#fdfbf6", cx, 69, 4.6, 4.6); for (let i = 0; i < 9; i++) rr(["#f2c84a", "#fff3c9", "#c8321e", "#8aa56f"][i % 4], cx - 2.9 + (i % 3) * 2, 66.2 + ((i / 3) | 0) * 2, 1.6, 1.6, .4);
     rr("#33424c", 3.4, 40, 3.4, 5.6, 1.2); for (let i = 0; i < 4; i++) { curve("#5d7a4a", .5, [5, 40.4, 4.4 + i * .6, 37, 3 + i * 1.2, 35, 2 + i * 1.6, 33 + (i % 2) * 1.6]); ell("#8aa56f", 2 + i * 1.6, 33 + (i % 2) * 1.6, 1, .5, i); }
-    rr("rgba(0,0,0,.2)", 1.4, 52.6, 8.4, 6.4, 1); rr("#a8743f", 1, 52, 8.4, 6.4, 1); poly("#f2c84a", [[2, 53], [5, 53.6], [2.4, 56]]); poly("#fff3c9", [[5.6, 53], [8.4, 54], [6, 56.4]]); poly("#e8892b", [[3.4, 56.4], [6, 57.6], [2.6, 57.8]]);
+    rr("rgba(0,0,0,.2)", 1.4, 52.6, 8.4, 6.4, 1); rr("#a8743f", 1, 52, 8.4, 6.4, 1); for (const [ax, ay, bx2, by, qx, qy] of [[1.8, 52.8, 5.2, 53.4, 2.6, 56.4], [5.8, 52.8, 8.8, 54, 6.2, 56.8], [3.6, 56.6, 6.6, 57.8, 3, 58]]) { poly("#c98a3a", [[ax, ay], [bx2, by], [qx, qy]]); poly("#f2c84a", [[ax + .4, ay + .5], [bx2 - .5, by + .3], [qx + .1, qy - .6]]); ell("#c8321e", (ax + bx2 + qx) / 3, (ay + by + qy) / 3, .5, .5); }
     for (let i = 0; i < 3; i++) { ell("#c9d0d1", 5.2, 67.6 - i * .7, 3.4, 3.4); ell("#fdfbf6", 5.2, 67.2 - i * .7, 3.2, 3.2); } rr("#b3273a", 1.6, 73, 5, 4, .6); rr("#c5384a", 2.2, 73.6, 5, 4, .6);
-    for (const [jx, jy, c] of [[w - 6.4, 42, "#7a9a3a"], [w - 3.6, 45, "#c8a03a"]]) { ell("rgba(0,0,0,.2)", jx + .3, jy + .5, 2, 2); ell(shade(c, -.25), jx, jy, 2, 2); ell(c, jx, jy, 1.5, 1.5); ell("#d9dee0", jx, jy, .7, .7); }
+    for (const [jx, jy] of [[w - 6.6, 41.6], [w - 3.2, 42.6], [w - 5.2, 45.4]]) { ell("rgba(0,0,0,.2)", jx + .3, jy + .5, 1.9, 1.9); ell("#3f7a2a", jx, jy, 1.9, 1.9); ell("#5f9e3f", jx, jy, 1.4, 1.4); ell("#f3e6c8", jx, jy, .7, .7); }
     ell("rgba(0,0,0,.2)", w - 5.4, 57.4, 4.4, 4.4); ell("#3f6f9a", w - 5.8, 56.8, 4.4, 4.4); ell("#2c5578", w - 5.8, 56.8, 3.6, 3.6); for (const [ox, oy, a2] of [[-1.4, -1, .4], [1.2, -.4, 1.2], [0, 1.4, 2.2], [-1.6, 1, 3]]) { g.save(); g.translate(w - 5.8 + ox, 56.8 + oy); g.rotate(a2); poly("#f2c84a", [[-1.4, -.8], [1.4, 0], [-1, 1]]); g.restore(); }
     for (let i = 0; i < 4; i++) { const ux = w - 7.6 + (i % 2) * 3.2, uy = 68 + (i >> 1) * 3.2; ell("#b3273a", ux, uy, 1.4, 1.4); ell("#fdfbf6", ux, uy, .9, .9); } },
   counter(f, w, h) {
@@ -2722,7 +2740,7 @@ function draw(t, dt) {
   if (S.started && !RV && !B) for (const v of CONFIG.marks || []) { if (S.viewed[v] || (QG.spot && !QG.spot.npc && questAim() && questAim().view === v)) continue; /* a "!" over the extras nobody has opened yet */
     const sp = questSpots({ view: v })[0]; if (!sp) continue; const b = tileBox(sp.tiles), x = (b[0] + b[2]) / 2, yy = b[1] - 15 + (reduced ? 0 : Math.sin(t * 4 + x) * 1.4);
     rr(INK, x - 4.5, yy, 9, 12, 2.4); rr("#f3e6c8", x - 3.5, yy + 1, 7, 10, 1.6); rr("#b3273a", x - 1.1, yy + 2.4, 2.2, 4.6, .8); rr("#b3273a", x - 1.1, yy + 8, 2.2, 1.8, .8); }
-  if (P.kbd && S.started && !dlg && !RV && !B) { const f = facingTarget(); if (f) corners(f.type === "npc" ? npcBox(f.n) : tileBox(targetTiles(f.x, f.y)), "#ffe9a8", 5, 1.2); } /* keyboard players: frame whatever Space would use */
+  if (P.kbd && S.started && !dlg && !RV && !B) { const f = spaceTarget(); if (f) corners(f.type === "npc" ? npcBox(f.n) : tileBox(targetTiles(f.x, f.y)), "#ffe9a8", 5, 1.2); } /* keyboard players: frame whatever Space would use */
   if (P.path.length) { const gp = P.path[P.path.length - 1]; ell("rgba(243,230,200,.85)", gp[0] * TS + 8, gp[1] * TS + 8, 2.6, 2.6); }
   if (S.high > 0 && !reduced) meltCanvas(cv, ctx, t);
 }
