@@ -87,7 +87,7 @@ window.CUSTOM = {
     sign: {
       goal: "Read the sign by the front steps",
       title: "When and where is this party?",
-      text: "When: {when}\nWhere: {where}\nWhy: Each of us has to answer that question for ourselves.\nRSVP: if possible, we'd appreciate it so we can get a roughly accurate count.",
+      text: "When: {when}\nWhere: {where}\nWhy: Each of us has to answer that question for ourselves.\nRSVP: If possible, we'd appreciate it so we can get a roughly accurate count.",
     },
     bell: {
       goal: "Ring the doorbell next to the front door",
@@ -318,7 +318,10 @@ window.CUSTOM = {
 
   // Narration, goals and short lines from around the house.
   text: {
-    hostNotYet: ["Not yet, {player}. You still have {need} to collect.", "Next: {next}."],
+    hostNotYet: [
+      "Not time for the white elephant yet, {player}. You still have {need} to collect.",
+      "Next: {next}.",
+    ],
     // said after the last FAQ, just before the offer, only if anything still has a "!" over it
     hostExtras: [
       'One thing first, {player}: a few things around the house still have a "!" over them.',
