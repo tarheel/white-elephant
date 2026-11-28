@@ -61,12 +61,12 @@ window.CUSTOM = {
     title: "FAQuest",
     subtitle: "Revenge of the White Elephant",
     blurb:
-      "Everything you need to know before the real party, hidden around the house. Collect every FAQ, then play a practice round.",
+      "Prepare for the real party: walk around the house to collect all of the FAQs, then play a practice white elephant round.",
     nameLabel: "Your name",
     namePlaceholder: "Guest",
     pickLabel: "Choose your fighter",
-    button: "Walk in",
-    hint: "Follow the dotted trail, or tap anywhere to walk there. Tap a person, cat, monster or object to bother it.",
+    button: "Get started",
+    hint: "Follow the dotted trail or tap anywhere to walk. Tap a person, creature, or object to interact with it.",
     hintKeys: "Keyboard: arrows and Space.", // shown only on computers
   },
 
@@ -154,7 +154,7 @@ window.CUSTOM = {
     louis: {
       goal: "Find Louis by the tree down in the family room",
       title: "Anything else?",
-      text: "[TBD: RSVP by when, and to whom.]\n[TBD: who to text if you get lost on the front steps.]",
+      text: "Let us know if you're planning on coming!",
       says: ["You found everything! Congratulations.", "One last thing before we play."],
     },
   },
@@ -350,7 +350,7 @@ window.CUSTOM = {
     goalWater: "Drink water from the fridge",
     goalDone: "Exchange survived",
     faqCard: "FAQ {n} of {total}",
-    faqAll: "That's all {total}. You now know more about this party than the hosts do.",
+    faqAll: "That's all {total} FAQs. You now know more about this party than the hosts do.",
     nextCard: "Next", // the header on the card that announces each new goal
     bookTitle: "The FAQs",
     bookLocked: "Not found yet.",
