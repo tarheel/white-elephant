@@ -87,7 +87,7 @@ window.CUSTOM = {
     sign: {
       goal: "Read the sign by the front steps",
       title: "When and where is this party?",
-      text: "When: {when}\nWhere: {where}\nWhy: Each of us has to answer that question for ourselves.",
+      text: "When: {when}\nWhere: {where}\nWhy: Each of us has to answer that question for ourselves.\nRSVP: if possible, we'd appreciate it so we can get a roughly accurate count.",
     },
     bell: {
       goal: "Ring the doorbell next to the front door",
@@ -153,9 +153,9 @@ window.CUSTOM = {
     },
     louis: {
       goal: "Find Louis by the tree down in the family room",
-      title: "Anything else?",
-      text: "Let us know if you're planning on coming!",
-      says: ["You found everything! Congratulations.", "One last thing before we play."],
+      title: "Uh, why did you make this whole stupid game?",
+      text: '"What is the use of climbing Mount Everest? It is of no use. What we get from this adventure is just sheer joy. And joy is, after all, the end of life." - George Mallory',
+      says: ["You found everything! Congratulations."],
     },
   },
 
@@ -172,9 +172,9 @@ window.CUSTOM = {
       lines: [
         [
           "Hi, {player}! Coats go in the closet off the entry, next to the bathroom. Leave your shoes and your cares by the door.",
-          "Actually, keep your cares on hand. You're going to need them tonight.",
+          "Actually, keep your cares on hand. You're probably going to need them tonight.",
         ],
-        ["If a cat is sitting on your gift, it's the cat's gift now. House rule."],
+        ["If a cat is sitting on your gift, you win the cat also."],
       ],
     },
     g1: {
@@ -194,7 +194,8 @@ window.CUSTOM = {
       name: "The Regifter",
       lines: [
         [
-          "Is regifting allowed? It's encouraged. But... don't regift something just because it sucks.",
+          "Is regifting allowed? Like, bringing a white elephant gift that someone previously gave you?",
+          "Sure. But... don't regift something just because it was a bad gift. Do it because it was so good that you want to share it with the world.",
         ],
         ["What should you bring? {bring}"],
       ],
@@ -210,10 +211,10 @@ window.CUSTOM = {
       ],
     },
     g3: {
-      name: "The Early Arriver",
+      name: "The Awkwardly Early Arriver",
       lines: [
         ["I got here 20 minutes early. I saw unspeakable things."],
-        ["When is it? {when}. Not before."],
+        ["When is it? {when}. Not before. The actual white elephant will start at like 8:30."],
       ],
     },
     g4: {
@@ -221,7 +222,7 @@ window.CUSTOM = {
       lines: [
         [
           "Do you have to bring a gift to play? Yes. Wine is a separate, additional kindness.",
-          "Unless wine is your white elephant gift, I guess? Now I'm confused.",
+          "Unless wine is your white elephant gift, I guess? Wait. Now I'm confused.",
         ],
         ["No kids this year. Arrange your evening accordingly."],
       ],
@@ -374,15 +375,15 @@ window.CUSTOM = {
   items: {
     cookie: {
       name: "Cookie",
-      note: "Restores 4 HP.",
+      note: "delete me",
     },
     ice: {
       name: "Smirnoff Ice",
-      note: "Restores 3 HP. You know the rules and so do I.",
+      note: "You know the rules and so do I.",
     },
     cheese: {
       name: "Cheese cube",
-      note: "Restores 6 HP. It was labeled FOR THE PARTY.",
+      note: "delete me",
     },
     lint: {
       name: "Heroic lint",
@@ -394,27 +395,27 @@ window.CUSTOM = {
     },
     slice: {
       name: "Fruitcake slice",
-      note: "Restores 1 HP. You may pay for it later.",
+      note: "You may pay for it later.",
     },
     platter: {
       name: "Party platter",
-      note: "Restores 6 HP. It was labeled FOR THE PARTY.",
+      note: "Hmm. Not even sure what some of these things are.",
     },
     pizza: {
       name: "Cold pizza",
-      note: "Restores 5 HP. Better cold. This is not up for debate.",
+      note: "Why is this here?",
     },
     eggnog: {
       name: "Eggnog",
-      note: "Restores 4 HP. Thick.",
+      note: "Once on the lips, forever on the hips.",
     },
     seltzer: {
       name: "Seltzer",
-      note: "Restores 2 HP. Hydration counts.",
+      note: "Makes your insides feel tingly. Or maybe that's love?",
     },
     pickle: {
       name: "Mystery pickle",
-      note: "Restores 1 HP. Undated.",
+      note: "delete me",
     },
     catfood: {
       name: "Cat food",
@@ -422,31 +423,31 @@ window.CUSTOM = {
     },
     red: {
       name: "Glass of red",
-      note: "Restores 3 HP. Goes with everything on the island.",
+      note: "I swear to God, if you spill this...",
     },
     white: {
       name: "Glass of white",
-      note: "Restores 3 HP. Chilled, unlike the conversation about steal rules.",
+      note: "Made from real white elephant.",
     },
     bubbly: {
       name: "Glass of bubbly",
-      note: "Restores 3 HP. You are now celebrating something.",
+      note: "It's a celebration, bitches.",
     },
     whiskey: {
       name: "Whiskey, neat",
-      note: "Restores 4 HP. Sip it. This is not that kind of party. Yet.",
+      note: "You sure you don't want to mix that with some Fanta?",
     },
     beer: {
       name: "Beer",
-      note: "Restores 2 HP. Reliable.",
+      note: "Some kind of hipster hazy IPA bullshit.",
     },
     cider: {
       name: "Sparkling cider",
-      note: "Restores 2 HP. All of the fizz, none of the consequences.",
+      note: "Children love this.",
     },
     water: {
       name: "Water",
-      note: "Restores 2 HP. Clears the head.",
+      note: "Surprisingly effective as an antidote for a drug-induced psychotic break.",
     },
   },
 
@@ -455,12 +456,12 @@ window.CUSTOM = {
     fish: {
       short: "Singing wall fish",
       name: "a singing wall fish",
-      desc: "Batteries included, regrettably.",
+      desc: "What a time to be alive.",
     },
     oil: {
       short: "Fancy olive oil",
       name: "a bottle of fancy extra virgin olive oil",
-      desc: "This might be too nice of a gift for a white elephant.",
+      desc: "Honestly, this might be too nice of a gift for a white elephant.",
     },
     candle: {
       short: "Scented candle",
@@ -475,12 +476,12 @@ window.CUSTOM = {
     tickets: {
       short: "Lottery tickets",
       name: "$25 of scratch tickets",
-      desc: "There's a coin taped to the front.",
+      desc: "There's a coin taped to the front. It's probably worth more than the tickets.",
     },
     pickles: {
       short: "Mystery pickles",
       name: "a jar of mystery pickles",
-      desc: "Homemade. Undated. Not sterile.",
+      desc: "Homemade. Undated. Not sterile. May give you botulism.",
     },
     blanket: {
       short: "Enormous blanket",
