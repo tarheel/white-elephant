@@ -349,9 +349,9 @@ const CONFIG = {
     { t: "toilet", x: 7, y: 36, flip: true }, { t: "gap", x: 5, y: 36, w: 2, h: 2 }, { t: "sink", x: 10, y: 36, flip: true }, { t: "plant", x: 5, y: 34 },
     { t: "coats", x: 13, y: 38, w: 4, h: 1 },
     { t: "fireplace", x: 39, y: 32, h: 5 }, { t: "piano", x: 39, y: 38, h: 4 }, { t: "catbed", x: 39, y: 30 }, { t: "globe", x: 39, y: 42 },
-    { t: "sofa", x: 28, y: 32, h: 8, color: "#8a8d92", back: "left", p1: "#9a9da2", p2: "#9a9da2" }, { t: "bench", x: 25, y: 37, h: 3.5, ox: -.5 }, { t: "pouf", x: 30, y: 30 },
+    { t: "sofa", x: 28, y: 32, h: 6, color: "#8a8d92", back: "left", p1: "#9a9da2", p2: "#9a9da2" }, { t: "bench", x: 25, y: 37, h: 3.5, ox: -.5 }, { t: "pouf", x: 30, y: 30 },
     { t: "roundtable", x: 31, y: 23, w: 4, h: 4 }, { t: "rocker", x: 29, y: 27 }, { t: "lamp", x: 39, y: 28 },
-    { t: "ottoman", x: 31, y: 35 }, { t: "chair", x: 33, y: 32 }, { t: "chair", x: 33, y: 38 },
+    { t: "ottoman", x: 33, y: 34 } /* level with the middle of the sofa, in line with the two chairs */, { t: "chair", x: 33, y: 31 }, { t: "chair", x: 33, y: 37 }, /* one square above and below the sofa's ends, so the table sits midway between them */
     { t: "plant", x: 26, y: 42 }, { t: "sideboard", x: 31, y: 42, w: 6 },
     { t: "dining", x: 8, y: 44, w: 4, h: 3 }, { t: "sideboard", x: 7, y: 49, w: 4, dark: true, back: true, under: true }, { t: "sideboard", x: 8, y: 41, w: 4 },
     { t: "plant", x: 5, y: 41 }, { t: "cattree", x: 14, y: 41 }, { t: "pantry", x: 15, y: 48, h: 3, side: true },
@@ -2073,7 +2073,7 @@ addEventListener("keydown", e => { if (/^Arrow|^[wasd ]$/i.test(e.key)) P.kbd = 
   if (!$("book").hidden) { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); $("book").hidden = true; } return; }
   if (!S.started || B || (RV && !RV.def.cave && !RV.def.laptop) || e.target.tagName === "INPUT" || !$("exchange").hidden || !$("end").hidden) return;
   const k = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right" }[e.key];
-  if (k) { e.preventDefault(); if (!dlg) { keys.add(k); P.path = []; P.pending = null; if (!RV) S.keys.arrows = 1; } }
+  if (k) { e.preventDefault(); if (!dlg) { keys.add(k); P.path = []; P.pending = null; if (!RV) S.keys.arrows = 1; } else if (!e.repeat && !(dlg.choices && dlg.i === dlg.pages.length - 1)) KEYNAG = performance.now() + 4500; /* trying to walk while a card or line is up: say that Space continues */ }
   else if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (e.repeat) return; if (e.key === " " && !RV && (dlg || spaceTarget())) S.keys.space = 1; if (RV && RV.def.laptop) { const m = RV.m; if (m) { m.bump = ""; lapUse(m, m.x + m.dx, m.y + m.dy); } return; } if (RV) { if (RV.py < CAVE.top + 14 && CAVE.fires.some(fx => Math.abs(RV.px - fx) < 34)) caveAnger(RV); return; } if (dlg) advanceDlg(); else interactFacing(); }
   else if (!e.ctrlKey && !e.metaKey && !e.altKey && !/^(Shift|Control|Alt|Meta|CapsLock|Tab|Escape|F\d+|OS|ContextMenu|NumLock|ScrollLock|Dead|Process|Unidentified|Audio.*|Media.*|Brightness.*|Launch.*)$/.test(e.key)) KEYNAG = performance.now() + 4500; /* some other key: say which keys do something */
 });
