@@ -343,7 +343,7 @@ window.CUSTOM = {
     backAwayGuard: ["Wise."],
     faint: [
       "You faint, gracefully.",
-      "You wake up on the sectional with full HP. Nobody mentions it.",
+      "You wake up on the sectional feeling oddly refreshed. Nobody mentions it.",
     ],
     catNeedFood: ["You have nothing a cat would want.", "There's a can of cat food in the fridge."],
     catFoodGone: ["You have nothing a cat would want."], // after the can has been used
@@ -357,7 +357,7 @@ window.CUSTOM = {
     water: "You drink it right there. Your brain works again. Sort of.",
     lit: "It's lit. Just like this party.",
     chugStart: "You take a knee because you are a person of honor.",
-    chugDone: "Pounded. +3 HP. Your dignity is somewhere back by the stairs.",
+    chugDone: "Pounded. Your dignity is somewhere back by the stairs.",
     doorGreet: ["HRRRAAAWWWRRGH!", "(The beast steps aside and waves you in.)"],
     goalHost: "Go down to the family room and tell Louis you're ready.",
     goalWater: "Drink water from the fridge.",
