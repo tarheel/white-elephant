@@ -349,7 +349,7 @@ const CONFIG = {
     { t: "toilet", x: 7, y: 36, flip: true }, { t: "gap", x: 5, y: 36, w: 2, h: 2 }, { t: "sink", x: 10, y: 36, flip: true }, { t: "plant", x: 5, y: 34 },
     { t: "coats", x: 13, y: 38, w: 4, h: 1 },
     { t: "fireplace", x: 39, y: 32, h: 5 }, { t: "piano", x: 39, y: 38, h: 4 }, { t: "catbed", x: 39, y: 30 }, { t: "globe", x: 39, y: 42 },
-    { t: "sofa", x: 28, y: 32, h: 6, color: "#8a8d92", back: "left", p1: "#9a9da2", p2: "#9a9da2" }, { t: "bench", x: 25, y: 37, h: 3.5, ox: -.5 }, { t: "pouf", x: 30, y: 30 },
+    { t: "sofa", x: 28, y: 32, h: 6, color: "#8a8d92", back: "left", p1: "#9a9da2", p2: "#9a9da2" }, { t: "bench", x: 25, y: 37, h: 3.5, ox: -.5 }, { t: "smalltable", x: 30, y: 30 },
     { t: "roundtable", x: 31, y: 23, w: 4, h: 4 }, { t: "rocker", x: 29, y: 27 }, { t: "lamp", x: 39, y: 28 },
     { t: "ottoman", x: 33, y: 34 } /* level with the middle of the sofa, in line with the two chairs */, { t: "chair", x: 33, y: 31 }, { t: "chair", x: 33, y: 37 }, /* one square above and below the sofa's ends, so the table sits midway between them */
     { t: "plant", x: 26, y: 42 }, { t: "sideboard", x: 31, y: 42, w: 6 },
@@ -2399,8 +2399,7 @@ const F = {
   catbed() { ell(SHD, 8.6, 10.4, 7.6, 5); ell("#a8822a", 8, 9.4, 7.6, 5); ell("#d9b06a", 8, 8.8, 7.2, 4.6); for (let i = 0; i < 9; i++) bx("rgba(120,84,30,.45)", 1.6 + i * 1.6, 5, .5, 8); ell("#f6f1e6", 8, 8.4, 5.6, 3.2); ell("#e2dccd", 8.6, 9, 3.6, 1.8); },
   globe() { ell(SHD, 8.6, 14.6, 3.6, 1.3); ell("#6b4226", 8, 14, 3.2, 1.2); rr("#7a4a2a", 7.3, 5, 1.4, 9, .6); g.fillStyle = rad(6.4, -1.6, 7, [[0, "#e6d6ae"], [1, "#a8905e"]]); g.beginPath(); g.ellipse(8, 0, 5.6, 5.6, 0, 0, 6.2832); g.fill();
     ell("#8a9a6a", 6.2, -1.4, 2, 2.8, .4); ell("#8a9a6a", 10, 1.2, 1.7, 1.5, -.3); ell("#8a9a6a", 9.4, -3.2, 1.2, .8); g.strokeStyle = "#8f6238"; g.lineWidth = .7; g.beginPath(); g.ellipse(8, 0, 6.3, 6.3, 0, -1.9, 1.9); g.stroke(); },
-  pouf() { ell(SHD, 6.6, 12.4, 5, 3.4); ell("#3d474b", 6, 11.4, 5, 3.6); ell("#566469", 6, 10.4, 4.8, 3.2); ell("#66747a", 5.4, 9.8, 3, 1.6); bx("#3d474b", 1.4, 10.4, 9.2, .5);
-    bx("#2a1c14", 11.4, 6, .9, 6); ell(SHD, 12.4, 7.4, 4.4, 2.8); ell("#3a2a20", 12, 6.4, 4.4, 2.8); ell("#5a4030", 12, 5.9, 4, 2.4); },
+  smalltable() { bx("#2a1c14", 5.4, 10, .9, 6); ell(SHD, 6.4, 11.4, 4.4, 2.8); ell("#3a2a20", 6, 10.4, 4.4, 2.8); ell("#5a4030", 6, 9.9, 4, 2.4); }, /* the little dark wood table at the head of the living room sofa */
   cattree() { rr(SHD, 2.6, 13.4, 12, 2.4, 1); rr("#b9844a", 2, 12.4, 12, 2.6, 1); rr("#c9955c", 6.4, -11, 3.2, 24, 1); for (let k = 0; k < 7; k++) bx("rgba(120,84,40,.35)", 6.4, -3 + k * 1.3, 3.2, .5);
     for (const [x, y, ww] of [[1.4, -11, 13], [7, -3, 8.4], [1, 5, 9]]) { rr("#a8743c", x, y + 1.4, ww, 1.4, .6); rr("#d6ab7c", x, y, ww, 2, .8); rr("#e9dcc0", x + 1, y - .8, ww - 2, 1.2, .5); } },
   sofa(f, w, h) { const c = f.color, d = shade(c, -.3), l = shade(c, .18), m = shade(c, -.14);
